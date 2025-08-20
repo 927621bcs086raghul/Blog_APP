@@ -1,0 +1,66 @@
+
+.sign-up{
+ display: flex;
+ flex-direction: row;
+
+}
+.image {    
+  height: 100vh;
+  display: flex;
+  width: 50vw;
+}
+.image-class{
+    min-width: 50%;
+}
+.signup-form{
+    min-width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.ant-btn-variant-solid {
+    min-width: 385px;
+}
+h2{
+    font-size: 24px;
+    font-weight: 400;
+    margin: 40px;
+}
+p{
+    color: #a1a5b7;
+    text-align: center;
+}
+.ant-btn span{
+    color: aliceblue;
+}
+.ant-checkbox-wrapper span{
+    color: #5e6278;
+
+}
+
+span{
+    color: #3e97ff;
+    cursor: pointer;
+}
+@media (min-width: 320px) and (max-width: 800px) {
+  .sign-up {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    
+  }
+  .ant-form{
+    width: 320px;
+  }
+  .image{
+    display: none;
+  }
+  .image-class{
+    display: none;
+  }
+  .ant-btn-variant-solid {
+    min-width: 320px;
+}
+}

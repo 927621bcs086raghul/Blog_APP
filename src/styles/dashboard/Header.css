@@ -1,0 +1,19 @@
+.header{
+    background-color: #131313;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.profile-button{
+    width: 20px;
+    height: 20px;
+    margin: 10px 100px;
+}
+
+.ant-flex .ant-btn-variant-solid {
+    min-width: 100px;
+}
+.page-navigater{
+    margin: 10px 100px;
+}

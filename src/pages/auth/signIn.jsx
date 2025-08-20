@@ -1,0 +1,88 @@
+import React, {  useEffect } from 'react';
+import { Button, Checkbox, Flex, Form, Input, message } from 'antd';
+import promoteimg from '../../assets/signup_promote.png';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import '../../styles/auth/signUp.css';
+import { loginRequest,clearError } from '../../redux/auth/slice';
+import 'antd/dist/reset.css';
+const SignIn = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const [form] = Form.useForm();
+
+  const { error, loading } = useSelector(state => state.auth);
+
+
+  useEffect(() => {
+    if (error) {
+      message.error(error); 
+      dispatch(clearError());
+    }
+  }, [error,dispatch]);
+
+  const onFinish = (values) => {
+    dispatch(loginRequest({ ...values, navigate }));
+  };
+
+  return (
+    <div className='sign-up'>
+      <div className='signup-form'>
+        <h2>Sign in to your account</h2>
+        <Form
+          form={form}
+          name="signin"
+          initialValues={{ remember: true }}
+          onFinish={onFinish}
+          onFinishFailed={(errorInfo) => {
+            const firstError = errorInfo?.errorFields[0]?.errors[0];
+          }}
+
+        >
+          <Form.Item
+            name="email"
+            rules={[
+              { required: true, message: 'Please input your email!' },
+              { type: 'email', message: 'Please enter a valid email!' }
+            ]}
+          >
+            <Input placeholder="Email" type="email" />
+          </Form.Item>
+          <Form.Item
+            name="password"
+            rules={[{ required: true, message: 'Please input your password!' }]}
+          >
+            <Input.Password placeholder='Password'/>
+          </Form.Item>
+
+          <Flex justify="space-between" align="center">
+            <Checkbox>Remember me</Checkbox>
+            <p><span>Forgot Password</span></p>
+          </Flex>
+
+          <Form.Item>
+            <Button type="primary" htmlType="submit" loading={loading}>
+              Sign in
+            </Button>
+          </Form.Item>
+
+          <p>
+            Don't have an account? 
+            <span 
+              className='login-navigate' 
+              onClick={() => navigate("/signup")}
+            >
+              Sign up
+            </span>
+          </p>
+        </Form>
+      </div>
+
+      <div className='image-class'>
+        <img src={promoteimg} alt="promote" className='image' />
+      </div>
+    </div>
+  );
+};
+
+export default SignIn;
