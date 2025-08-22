@@ -34,15 +34,13 @@ const SignIn = () => {
           name="signin"
           initialValues={{ remember: true }}
           onFinish={onFinish}
-          onFinishFailed={(errorInfo) => {
-            const firstError = errorInfo?.errorFields[0]?.errors[0];
-          }}
+          
 
         >
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: 'Please input your email!' },
+              { required: true, message: 'Please enter your email!' },
               { type: 'email', message: 'Please enter a valid email!' }
             ]}
           >
@@ -50,7 +48,7 @@ const SignIn = () => {
           </Form.Item>
           <Form.Item
             name="password"
-            rules={[{ required: true, message: 'Please input your password!' }]}
+            rules={[{ required: true, message: 'Please enter your password!' }]}
           >
             <Input.Password placeholder='Password'/>
           </Form.Item>
@@ -67,7 +65,7 @@ const SignIn = () => {
           </Form.Item>
 
           <p>
-            Don't have an account? 
+            Don't have an account?  
             <span 
               className='login-navigate' 
               onClick={() => navigate("/signup")}

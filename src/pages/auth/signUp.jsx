@@ -1,27 +1,26 @@
-import React from 'react';
+import React,{useEffect} from 'react';
 import { Button, Flex, Form, Input, message } from 'antd';
 import promoteimg from '../../assets/signup_promote.png';
-import { registerUser } from "../../redux/auth/utils";
+import { useDispatch, useSelector } from 'react-redux';
+import '../../styles/auth/signUp.css';
+import { registerRequest, clearError } from '../../redux/auth/slice'; 
 import { useNavigate } from 'react-router-dom';
 import '../../styles/auth/signUp.css';
 
 const SignUp = () => {
     const navigate = useNavigate();
-  const onFinish = async (values) => {
-    try {
-      const response = await registerUser(values);
-      console.log("Signup success:", response.data);
-
-      localStorage.setItem("token", response.data.data.token);
-      
-      message.success("User registered successfully!");
-      navigate("/dashboard"); 
-    } catch (error) {
-      console.error("Signup failed:", error.response?.data || error.message);
-      message.error(error.response?.data?.message || "Signup failed!");
-    }
-  };
-
+    const dispatch = useDispatch();
+    const [form] = Form.useForm();
+    const { error, loading } = useSelector(state => state.auth);
+    useEffect(() => {
+      if (error) {
+        message.error(error);
+        dispatch(clearError());
+      }
+    }, [error, dispatch]);
+    const onFinish = (values) => {
+      dispatch(registerRequest({ ...values, navigate }));
+    };
 
   return (
     <div className='sign-up'>
@@ -34,13 +33,13 @@ const SignUp = () => {
           <Flex gap="20px">
             <Form.Item
               name="first_name"
-              rules={[{ required: true, message: 'Please input your first name!' }]}
+              rules={[{ required: true, message: 'Please enter your first name!' }]}
             >
               <Input placeholder='First Name'/>
             </Form.Item>
             <Form.Item
               name="last_name"
-              rules={[{ required: true, message: 'Please input your last name!' }]}
+              rules={[{ required: true, message: 'Please enter your last name!' }]}
             >
               <Input placeholder='Last Name'/>
             </Form.Item>
@@ -49,7 +48,7 @@ const SignUp = () => {
           <Form.Item
             name="email"
             rules={[
-              { required: true, message: 'Please input your email!' },
+              { required: true, message: 'Please enter your email!' },
               { type: 'email', message: 'Please enter a valid email!' }
             ]}
           >
@@ -58,7 +57,7 @@ const SignUp = () => {
 
           <Form.Item
             name="password"
-            rules={[{ required: true, message: 'Please input your password!' }]}
+            rules={[{ required: true, message: 'Please enter your password!' }]}
           >
             <Input.Password placeholder='Password'/>
           </Form.Item>
@@ -82,7 +81,7 @@ const SignUp = () => {
           </Form.Item>
 
           <Form.Item>
-            <Button type="primary" htmlType="submit">
+            <Button type="primary" htmlType="submit" loading={loading}>
               Sign up
             </Button>
           </Form.Item>
