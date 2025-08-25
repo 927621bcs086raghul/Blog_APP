@@ -5,7 +5,7 @@ import { store } from './redux/store';
 import SignIn from './pages/auth/signIn';
 import SignUp from './pages/auth/signUp';
 import Dashboard from './pages/dashboard';
-import Post from './pages/auth/Post';
+import Post from './pages/PostAuth/Post';
 import ProfileUpdate from './pages/auth/ProfileUpdate';
 
 const PublicRoute = ({ component }) => {

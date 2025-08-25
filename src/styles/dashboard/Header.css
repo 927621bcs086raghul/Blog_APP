@@ -77,8 +77,25 @@
     box-shadow: 0 2px 8px #f0f1f2;
     
 }
+.ant-dropdown-menu-title-content span,.ant-menu-title-content{
+    color:#858585;
+
+}
 .navigat{
     background-color: rgba(19, 19, 19, 1) ;
+}
+
+.ant-menu-title-content{
+    padding: 5px;
+    background: none;
+}
+.ant-menu-item-selected .ant-menu-title-content {
+  background: #242424;   /* or any color */
+  color: #fff;           /* text color */
+  border-radius: 6px;    /* optional, button style */
+}
+.ant-menu-horizontal >.ant-menu-item:hover::after ,.ant-menu-light.ant-menu-horizontal >.ant-menu-item-selected::after{
+    display: none;
 }
 @media (min-width:310px) and (max-width:700px){
     .ant-header{

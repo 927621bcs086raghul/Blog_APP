@@ -1,5 +1,4 @@
 import { API } from "../../config/axiosConfig"
-import { useNavigate } from "react-router-dom";
 
 export const registerUser = (data) => API.post("/auth/signup", data);
 
@@ -13,23 +12,14 @@ export const logoutUser = (token) => {
     }
   });
 };
-export const profileUpdate = async (token, data, navigate) => {
-  try {
-    const response = await API.put("/user", data, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-      withCredentials: true,
-    });
-
-    return response.data; // success
-  } catch (error) {
-    if (error.response?.status === 401) {
-      console.error("Unauthorized → Redirecting to signin");
-      navigate("/signin"); // 👈 navigate to signin
-    }
-    throw error;
-  }
+export const profileUpdate = (token, data) => {
+  return API.put("/user", data, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "multipart/form-data", 
+    },
+    withCredentials: true,
+  });
 };
 export const currentProfile = (token) =>{
   return API.get("/user",

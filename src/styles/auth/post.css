@@ -1,0 +1,19 @@
+.post-header{
+    margin:50px 100px;
+}
+
+.post-header h2{
+    margin: 0;
+}
+table{
+    margin:  50px 100px;
+    width:calc(100% - 200px);
+    border: 1px solid #eaebf0;
+}
+table th{
+    font-weight: 400;
+    color: #3f4254;
+    text-align: left;
+    padding: 21px;
+}
+

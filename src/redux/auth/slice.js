@@ -70,9 +70,19 @@ const authSlice = createSlice({
       state.loading = false;
       state.error = action.payload;
     },
+    getProfileDetails: (state, action) => {
+      state.loading = true;
+    },
+    getProfileDetailsSuccess: (state, action) => {
+      state.loading = false;
+      state.user = action.payload;
+    },
+    getProfileDetailsError: (state, action) => {
+      state.loading = false;
+    },
 
   },
 });
 
-export const { loginRequest,clearLoading, loginSuccess, loginFailure,clearError,logoutRequest,logoutSuccess,logoutFailure,registerFailure,registerRequest,registerSuccess,profileUpdateFailure,profileUpdateRequest,profileUpdateSuccess } = authSlice.actions;
+export const { loginRequest,clearLoading, loginSuccess, loginFailure,clearError,logoutRequest,logoutSuccess,logoutFailure,registerFailure,registerRequest,registerSuccess,profileUpdateFailure,profileUpdateRequest,profileUpdateSuccess, getProfileDetails, getProfileDetailsSuccess, getProfileDetailsError } = authSlice.actions;
 export default authSlice.reducer;

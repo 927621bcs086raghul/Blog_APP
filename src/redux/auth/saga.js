@@ -1,6 +1,6 @@
 import { call, put, takeLatest } from "redux-saga/effects";
-import { loginUser,logoutUser,registerUser,profileUpdate } from "./utils";
-import { loginRequest, loginSuccess, loginFailure,logoutSuccess,registerFailure,registerSuccess,registerRequest, logoutRequest,logoutFailure, profileUpdateRequest,profileUpdateFailure,profileUpdateSuccess } from "./slice";
+import { loginUser,logoutUser,registerUser,profileUpdate, currentProfile } from "./utils";
+import { loginRequest, loginSuccess, loginFailure,logoutSuccess,registerFailure,registerSuccess,registerRequest, logoutRequest,logoutFailure, profileUpdateRequest,profileUpdateFailure,profileUpdateSuccess, getProfileDetails, getProfileDetailsSuccess } from "./slice";
 import { message } from "antd";
 
 function* handleRegister(action) {
@@ -60,8 +60,22 @@ function* handleLogout(action) {
     
     localStorage.removeItem("token");
     localStorage.removeItem("user");
+    localStorage.removeItem("userProfile")
     message.success("user logout sucessfully");
     action.payload.navigate("/signin"); 
+  }
+}
+
+function* getProfile(action) {
+  try {
+    const token = localStorage.getItem("token");
+    const response = yield call(currentProfile, token);
+    console.log({ response });
+    yield put(getProfileDetailsSuccess(response.data.data))
+  } catch (error) {
+    const errorMsg = error?.response?.data?.message || "Failed to fetch posts";
+    // yield put(fetchProfileError(errorMsg));
+    message.error(errorMsg);
   }
 }
 
@@ -73,8 +87,7 @@ function* handleProfile(action)
     const response = yield call(profileUpdate, token, action.payload); 
     yield put(profileUpdateSuccess(response.data));
     const updatedUser = response.data;
-    localStorage.setItem("user", JSON.stringify(updatedUser));
-    yield call
+    localStorage.setItem("userProfile", JSON.stringify(updatedUser));
     message.success("Profile updated successfully"); 
   } 
   catch (error) 
@@ -91,4 +104,5 @@ export default function* authSaga() {
   yield takeLatest(loginRequest.type, handleLogin);
   yield takeLatest(logoutRequest.type,handleLogout);
   yield takeLatest(profileUpdateRequest.type,handleProfile);
+  yield takeLatest(getProfileDetails.type, getProfile)
 }
