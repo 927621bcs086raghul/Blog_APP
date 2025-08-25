@@ -13,7 +13,7 @@ const ProfileUpdate = () => {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
-
+  const user = JSON.parse(localStorage.getItem("user")) || {};
   const onFinish = (values) => {
     const formData = new FormData();
     formData.append("first_name", values.first_name);
@@ -21,10 +21,10 @@ const ProfileUpdate = () => {
 
     if (values.img_url) {
       console.log(values.img_url)
-        formData.append("img_url", file); 
+        formData.append("file", file);  
     }
     dispatch(profileUpdateRequest(formData));
-    const user = JSON.parse(localStorage.getItem("user")) || {};
+    
       const newUser = {
         ...user,
         first_name: values.first_name,
@@ -54,7 +54,11 @@ const ProfileUpdate = () => {
           className="profile-form"
           layout='vertical'
           onFinish={onFinish}
-          initialValues={{ remember: true }}
+          initialValues={{
+          first_name: user.first_name,
+          last_name: user.last_name,
+          img_url: user.img_url,
+        }}
         >
           <Form.Item
             label="First Name"
@@ -74,33 +78,27 @@ const ProfileUpdate = () => {
             <Input className='input-field' />
           </Form.Item>
 
-          <Form.Item
-            label="Profile Image"
-            name="img_url"
-            rules={[{ required: true, message: "Please upload a profile image!" }]}
-            className="profile-form-item"
-          >
-            <div className="input-file-wrapper">
-              <Input
-                value={fileName}
-                readOnly
-                placeholder="No file selected"
-                className="input-field"
-                id="profileUpdate_img_url"
-              />
-              <Upload
-                beforeUpload={(file) => {
-                  setFile(file);           // save raw File object
-                  setFileName(file.name);  // display name
-                  return false;            // prevent auto upload
-                }}
-                accept="image/*"
-                showUploadList={false}
-              >
-                <Button type="primary" className="upload-btn">Choose Image</Button>
-              </Upload>
-            </div>
-          </Form.Item>
+           <Form.Item
+          name="file"
+          label="Profile Picture"
+          className="profile-form-item"
+        >
+          <div id="profileUpdate_img_url" className="input-field">
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => setFile(e.target.files[0])}
+              style={{
+                display: "none",
+              }}
+              id="file"
+            />
+            <label htmlFor="file" className="ant-btn">
+              Choose File
+            </label>
+            {file && <span style={{ marginLeft: 10 }}>{file.name}</span>}
+          </div>
+        </Form.Item>
 
           <div className="form-buttons">
             <Button type='default' onClick={handleCancel} className='cancel-button'>Cancel</Button>

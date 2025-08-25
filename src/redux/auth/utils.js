@@ -1,4 +1,5 @@
 import { API } from "../../config/axiosConfig"
+import { useNavigate } from "react-router-dom";
 
 export const registerUser = (data) => API.post("/auth/signup", data);
 
@@ -12,42 +13,30 @@ export const logoutUser = (token) => {
     }
   });
 };
-// export const profileUpdate = async (token, data) => {
-//   const formData = new FormData();
-//   formData.append("first_name", data.first_name);
-//   formData.append("last_name", data.last_name);
+export const profileUpdate = async (token, data, navigate) => {
+  try {
+    const response = await API.put("/user", data, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      withCredentials: true,
+    });
 
-//   if (data.img_url) {
-//     // Convert file → base64
-//     const base64String = await new Promise((resolve, reject) => {
-//       const reader = new FileReader();
-//       reader.onloadend = () => resolve(reader.result.split(",")[1]);
-//       reader.onerror = reject;
-//       reader.readAsDataURL(data.img_url);
-//     });
-
-//     // Wrap in $binary and append
-//     formData.append(
-//       "img_url",
-//       JSON.stringify({ $binary: { base64: base64String, subType: "00" } })
-//     );
-//   }
-
-//   // Send API request
-//   const response = await API.put("/user", formData, {
-//     headers: {
-//       Authorization: `Bearer ${token}`,
-//       "Content-Type": "multipart/form-data",
-//     },
-//   });
-
-//   return response;
-// };
-export const profileUpdate = (token, data) => {
-  return API.put("/user", data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "multipart/form-data", 
-    },
-  });
+    return response.data; // success
+  } catch (error) {
+    if (error.response?.status === 401) {
+      console.error("Unauthorized → Redirecting to signin");
+      navigate("/signin"); // 👈 navigate to signin
+    }
+    throw error;
+  }
 };
+export const currentProfile = (token) =>{
+  return API.get("/user",
+    {
+      headers:{
+        Authorization: `Bearer ${token}`,
+      }
+    }
+  )
+}

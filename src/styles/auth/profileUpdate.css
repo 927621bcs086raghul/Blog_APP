@@ -1,16 +1,10 @@
 
-.profile-update {
-  width: 436px;
-  padding: 25px;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
+
 .input-field{
   background-color: #f1f1f2;;
 }
 
-.profile-head {
+.profile-head  {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -69,6 +63,7 @@
   padding: 6px 20px;
   height: 48px;
   font-weight: 500;
+  border:none;
   min-width: 100px;
 }
 .ant-form-item .ant-form-item-label >label.ant-form-item-required::before {
@@ -111,6 +106,6 @@
   padding: 10px;
   margin-right: 10px;
 }
-.ant-avatar-string{
-  color: #f1f1f2;
+.cancel-button  span{
+  color: #8c8c8c;
 }

@@ -3,7 +3,6 @@ import { loginUser,logoutUser,registerUser,profileUpdate } from "./utils";
 import { loginRequest, loginSuccess, loginFailure,logoutSuccess,registerFailure,registerSuccess,registerRequest, logoutRequest,logoutFailure, profileUpdateRequest,profileUpdateFailure,profileUpdateSuccess } from "./slice";
 import { message } from "antd";
 
-
 function* handleRegister(action) {
   try {
     const response = yield call(registerUser, action.payload);
@@ -55,6 +54,7 @@ function* handleLogout(action) {
     localStorage.removeItem("user");
     yield put(logoutSuccess());
   } catch (error) {
+
   } 
   finally{
     
@@ -72,11 +72,17 @@ function* handleProfile(action)
     const token = localStorage.getItem("token");
     const response = yield call(profileUpdate, token, action.payload); 
     yield put(profileUpdateSuccess(response.data));
+    const updatedUser = response.data;
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    yield call
     message.success("Profile updated successfully"); 
   } 
   catch (error) 
-  { const errorMsg = error?.response?.data?.message || "Failed to update profile"; 
-  yield put(profileUpdateFailure(errorMsg)); message.error(errorMsg);
+  {
+    
+     const errorMsg = error?.response?.data?.message || "Failed to update profile"; 
+  yield put(profileUpdateFailure(errorMsg));
+   message.error(errorMsg);
   }
 }
 

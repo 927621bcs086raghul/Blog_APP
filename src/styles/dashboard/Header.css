@@ -16,7 +16,6 @@
     z-index: 10;
 }
 
-/* Page navigator buttons */
 .page-navigater {
     margin: 0 100px;
 }
@@ -47,61 +46,16 @@
     margin: 5px;
     border-radius: 9px;
     cursor: pointer;
+    background-color: #814747;
 }
 
 /* Dropdown menu */
-.dropdown-menu {
-    width: 172px;
-    height: 103px;
-    position: absolute;
-    background-color: white;
-    box-shadow: 0 4px 8px #0000001a;
-    border-radius: 8px;
-    padding: 8px 0;
-    top: 50px;
-    right: -60px;
-    z-index: 100;
-    display: none;
-    flex-direction: column;
-    flex-wrap: wrap;
+.ant-dropdown-placement-bottomLeft>.ant-dropdown-arrow{
+    transform: translateY(-97%);
+    left: 12px;
 }
-
-.profile-container:hover .dropdown-menu {
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-}
-
-.dropdown-menu::before {
-    content: "";
-    position: absolute;
-    top: -8px; 
-    right: 75px; 
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid white;
-}
-
-.profile-btn, .logout-btn {
-    display: flex;
-    padding: 10px 0;
-    cursor: pointer;
-}
-
-.logout-btn {
-    background-color: rgb(248, 255, 255, 1);
-}
-
-.profile-btn p, .logout-btn p {
-    margin: 0;
-    display: flex;
-    height: 16px;
-    align-items: center;
-    padding-left: 10px;
-}
-
-.profile-update-nav, .logout-img {
-    margin-left: 21px;
+.ant-dropdown .ant-dropdown-menu{
+    right:30px
 }
 
 /* Content area */
@@ -126,6 +80,55 @@
 .navigat{
     background-color: rgba(19, 19, 19, 1) ;
 }
-.ant-menu-light.ant-menu-horizontal >.ant-menu-item-selected::after{
-    
+@media (min-width:310px) and (max-width:700px){
+    .ant-header{
+        padding: 20px;
+    }
+.ant-dropdown .ant-dropdown-menu{
+    right:-40px;
+}
+.ant-dropdown-placement-bottomRight>.ant-dropdown-arrow {
+    top: 0;
+    right:-3px;
+    transform: translateY(-95%);
+}
+}
+ .ant-modal-content{
+    width: 440px;
+ }
+ 
+.ant-avatar-string{
+  color: #f1f1f2;
+}
+.file-input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: #f1f1f2;
+  border-radius: 6px;
+  padding: 6px 12px;
+  width: 375.5px;
+  justify-content: space-between;
+}
+
+.file-name {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-right: 10px;
+  color: #555;
+}
+
+.choose-btn {
+  background: #1677ff;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.choose-btn:hover {
+  background: #4096ff;
 }

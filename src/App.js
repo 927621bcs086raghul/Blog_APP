@@ -5,6 +5,7 @@ import { store } from './redux/store';
 import SignIn from './pages/auth/signIn';
 import SignUp from './pages/auth/signUp';
 import Dashboard from './pages/dashboard';
+import Post from './pages/auth/Post';
 import ProfileUpdate from './pages/auth/ProfileUpdate';
 
 const PublicRoute = ({ component }) => {
@@ -17,7 +18,6 @@ const PrivateRoute = ({ component }) => {
   return token ? component : <Navigate to="/signin" />;
 };
 
-// Inner component to use useLocation safely
 function AppRoutes() {
   const location = useLocation();
   const background = location.state?.background;
@@ -29,13 +29,14 @@ function AppRoutes() {
         <Route path="/signup" element={<PublicRoute component={<SignUp />} />} />
         <Route path="/dashboard" element={<PrivateRoute component={<Dashboard />} />} />
         <Route path="*" element={<Navigate to="/signin" />} />
+        <Route path="/posts" element={<PrivateRoute component={<Post/>}/>}/>
       </Routes>
 
-      {background && (
+      {/* {background && (
         <Routes>
           <Route path="/profile" element={<PrivateRoute component={<ProfileUpdate />} />} />
         </Routes>
-      )}
+      )} */}
     </>
   );
 }

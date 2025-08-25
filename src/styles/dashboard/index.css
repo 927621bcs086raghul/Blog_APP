@@ -22,3 +22,35 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   position: relative;
 }
+.header-dashboard{
+  padding: 0 ;
+}
+.ant-layout-sider.sider-dashboard  {
+  overflow: auto;
+  min-width: 363px !important;
+  height: calc(100vh - 164px);
+  position: sticky;
+  max-width: none !important;
+  flex-basis: inherit !important;
+  background-color: #fff;
+  margin: 50px 0px 50px 100px;
+  padding: 20px;
+  scrollbar-width: none; 
+  scrollbar-width: thin; 
+  border-radius: 18px;
+  border: 2px solid #f1f1f2;
+  scrollbar-gutter: stable;
+}
+.layout-dashboard{
+  background-color: #fff !important;
+}
+.content-post-dashboard{
+  width: 700px !important;
+  height: calc(100vh - 164px);
+  margin : 50px 100px 0 20px;
+  padding: 20px;
+  scrollbar-width: none; 
+  scrollbar-width: thin; 
+  border-radius: 18px;
+  border: 2px solid #f1f1f2;
+}
