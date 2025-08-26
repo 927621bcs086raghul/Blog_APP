@@ -6,7 +6,7 @@
     margin: 0;
 }
 table{
-    margin:  50px 100px;
+    margin:  50px 100px 0px;
     width:calc(100% - 200px) !important;
     border: 1px solid #eaebf0;
 }
@@ -35,4 +35,7 @@ table .ant-btn-variant-solid {
 }
 .ant-table-wrapper .ant-table-thead > tr > th::before {
   display: none !important;
+}
+ .ant-pagination{
+ margin: 0px 100px !important;
 }

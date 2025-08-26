@@ -41,7 +41,6 @@ const ProfileUpdate = () => {
   };
 
   return (
-    <div className='profile-update overlay'>
       <div className='profile-update'>
         <div className="profile-head">
           <p>Profile</p>
@@ -108,7 +107,6 @@ const ProfileUpdate = () => {
           </div>
         </Form>
       </div>
-    </div>
   );
 };
 

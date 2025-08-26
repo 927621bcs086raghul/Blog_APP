@@ -1,3 +1,4 @@
+import { ApiProvider } from "@reduxjs/toolkit/query/react";
 import { API } from "../../config/axiosConfig";
 
 
@@ -11,11 +12,11 @@ export const getPosts = (params) => {
   });
 };
 
-export const togglePostPublish = (postId, isPublished) => {
-  const token = localStorage.getItem("token");
-  return API.put(
-    `/posts/${postId}`,
-    { is_published: !isPublished },
+export const togglePostPublish = (token,postId ,isPublished) => {
+  return API.patch(
+    `/posts/${postId}/publish`,{
+      is_published: !isPublished, 
+    },
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -23,6 +24,15 @@ export const togglePostPublish = (postId, isPublished) => {
     }
   );
 };
+export const togglePostUnpublish = (token,postId) =>{
+  return API.patch(
+    `/posts/${postId}/unpublish`,{},{
+      headers:{
+        Authorization: `Bearer ${token}`,
+      }
+    }
+  )
+}
 
 export const deletePost = (postId) => {
   const token = localStorage.getItem("token");

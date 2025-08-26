@@ -1,10 +1,15 @@
 import { call, put, takeLatest } from "redux-saga/effects";
-import { getPosts, togglePostPublish, deletePost,createPost } from "./utils";
+import { getPosts, togglePostPublish, deletePost,createPost,togglePostUnpublish } from "./utils";
 import {
   fetchPostsRequest,
   fetchPostsSuccess,
   fetchPostsFailure,
   togglePublishRequest,
+  togglePublishFailure,
+  togglePublishSuccess,
+  toggleUnpublishFailure,
+  toggleUnpublishRequest,
+  toggleUnpublishSuccess,
   deletePostRequest,
   createPostFailure,
   createPostSuccess,
@@ -14,8 +19,8 @@ import { message } from "antd";
 
 function* handlecreatePost(action){
   try{
-const token = localStorage.getItem("token") ;   
-const response = yield call(createPost,token,action.payload);
+  const token = localStorage.getItem("token") ;   
+  const response = yield call(createPost,token,action.payload);
     yield put(createPostSuccess(response.data));
 
   }
@@ -28,7 +33,7 @@ const response = yield call(createPost,token,action.payload);
 
 function* handleFetchPosts(action) {
   try {
-    const response = yield call(getPosts, action.payload);
+    const response = yield call(getPosts, action.payload);    
     yield put(
       fetchPostsSuccess({
         posts: response.data.data,
@@ -42,18 +47,6 @@ function* handleFetchPosts(action) {
   }
 }
 
-function* handleTogglePublish(action) {
-  const { postId, isPublished, meta } = action.payload;
-  try {
-    yield call(togglePostPublish, postId, isPublished);
-    yield put(fetchPostsRequest(meta));
-    message.success("Post status updated successfully!");
-  } catch (error) {
-    const errorMsg =
-      error?.response?.data?.message || "Failed to toggle post status";
-    message.error(errorMsg);
-  }
-}
 
 function* handleDeletePost(action) {
   const { postId, meta } = action.payload;
@@ -64,6 +57,37 @@ function* handleDeletePost(action) {
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to delete post";
     message.error(errorMsg);
+  }
+}
+
+function* handleTogglePublish(action) {
+  const { postId, isPublished} = action.payload;
+  const token = localStorage.getItem("token") ;  
+  const user = JSON.parse(localStorage.getItem("user"));  
+  if(!isPublished){
+  try {
+    yield call(togglePostPublish,token, postId,isPublished );
+    yield put(togglePublishSuccess(action.payload));
+    yield put(fetchPostsRequest());
+    message.success("Post status published successfully!");
+  } catch (error) {
+    const errorMsg =
+      error?.response?.data?.message || "Failed to publish";
+      yield put(togglePublishFailure())
+    message.error(errorMsg);
+  }}
+  else{
+    try {
+    yield call(togglePostUnpublish,token, postId );
+    yield put(toggleUnpublishSuccess(action.payload));
+    yield put(fetchPostsRequest());
+    message.success("Post status published successfully!");
+  } catch (error) {
+    const errorMsg =
+      error?.response?.data?.message || "Failed to publish";
+      yield put(toggleUnpublishFailure())
+    message.error(errorMsg);
+  }
   }
 }
 

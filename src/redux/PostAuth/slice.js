@@ -5,6 +5,7 @@ const postsSlice = createSlice({
   initialState: {
     posts: [],
     loading: false,
+
     error: null,
     meta: {},
   },
@@ -17,12 +18,32 @@ const postsSlice = createSlice({
       state.loading = false;
       state.posts = action.payload.posts;
       state.meta = action.payload.meta;
+   
+      {console.log(state.meta)}
+      {console.log(state.posts)}
     },
     fetchPostsFailure: (state, action) => {
       state.loading = false;
       state.error = action.payload;
     },
-    togglePublishRequest: (state, action) => {},
+    togglePublishRequest: (state, action) => {
+      state.loading = true;
+    },
+    togglePublishSuccess: (state,action) => {
+      state.loading= false;
+    },
+    togglePublishFailure:(state,action)=>{
+      state.loading = false;
+    },
+    toggleUnpublishRequest: (state, action) => {
+      state.loading = true;
+    },
+    toggleUnpublishSuccess: (state,action) => {
+      state.loading= false;
+    },
+    toggleUnpublishFailure:(state,action)=>{
+      state.loading = false;
+    },
     deletePostRequest: (state, action) => {},
     createPostRequest:(state,action) =>{
       state.loading=true;
@@ -42,7 +63,12 @@ export const {
   fetchPostsRequest,
   fetchPostsSuccess,
   fetchPostsFailure,
+  togglePublishSuccess,
   togglePublishRequest,
+  togglePublishFailure,
+  toggleUnpublishFailure,
+  toggleUnpublishRequest,
+  toggleUnpublishSuccess,
   deletePostRequest,
   createPostFailure,
   createPostRequest,
