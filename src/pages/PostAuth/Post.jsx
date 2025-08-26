@@ -28,7 +28,58 @@ const Post = () => {
     setCreatePost(true);
   }
 
+  const columns = (dispatch, params) => [
+    {
+      title: "Post Name",
+      dataIndex: "title",
+      key: "title",
+    },
+    {
+      title: "Created at",
+      dataIndex: "createdAt",
+      key: "createdAt",
+      render: (text) => new Date(text).toLocaleString("en-IN"),
+    },
+    {
+      title: "Updated at",
+      dataIndex: "updatedAt",
+      key: "updatedAt",
+      render: (text) => new Date(text).toLocaleString("en-IN"),
+    },
+    {
+      title: "Actions",
+      key: "actions",
+      render: (_, post) => (
+        <>
+          <Button
+            type="primary"
+            onClick={() =>
+              dispatch(
+                togglePublishRequest({
+                  postId: post.id,
+                  isPublished: post.is_published,
+                  meta: params,
+                })
+              )
+            }
+          >
+            {post.is_published ? "Published" : "Unpublished"}
+          </Button>
 
+          <Button
+            type="primary"
+            danger
+            style={{ marginLeft: 8 }}
+            onClick={() =>
+              dispatch(deletePostRequest({ postId: post.id, meta: params }))
+            }
+          >
+            Delete
+          </Button>
+        </>
+      ),
+    },
+  ];
   
   return (
     <div>
@@ -57,67 +108,15 @@ const Post = () => {
               <Spin size="large" tip="Loading" />
             </div>
         ) : (
-          <div className="table">
-            <table>
-              <thead>
-                <tr>
-                  <th className="postname">Post Name</th>
-                  <th className="created-at">Created at</th>
-                  <th className="updated-at">Updated at</th>
-                  <th className="actions">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {posts.length === 0 ? (
-                  <tr>
-                    <td colSpan={4} style={{ textAlign: "center" }}>
-                      No posts found
-                    </td>
-                  </tr>
-                ) : (
-                  posts.map((post) => (
-                    <tr key={post.id}>
-                      <td className="postname">{post.title}</td>
-                      <td className="created-at">
-                        {new Date(post.createdAt).toLocaleString("en-IN")}
-                      </td>
-                      <td className="updated-at">
-                        {new Date(post.updatedAt).toLocaleString("en-IN")}
-                      </td>
-
-                      <td className="actions">
-                        <Button
-                          type="primary"
-                          onClick={() =>
-                            dispatch(
-                              togglePublishRequest({
-                                postId: post.id,
-                                isPublished: post.is_published,
-                                meta: params,
-                              })
-                            )
-                          }
-                        >
-                          {post.is_published ? "Published" : "Unpublished"}
-                        </Button>
-                        <Button
-                          type="primary"
-                          danger
-                          style={{ marginLeft: 8 }}
-                          onClick={() =>
-                            dispatch(deletePostRequest({ postId: post.id, meta: params }))
-                          }
-                        >
-                          Delete
-                        </Button>
-                      
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
+            <Table
+              rowKey="id"
+              columns={columns(dispatch, params)}
+              dataSource={posts}
+              pagination={false} // disable if you handle pagination manually
+              locale={{
+                emptyText: "No posts found",
+              }}
+            />
         )}
       <Modal
           open={createPost}

@@ -1,5 +1,5 @@
 .post-header{
-    margin:50px 100px;
+    margin:50px  100px 0px;
 }
 
 .post-header h2{
@@ -7,7 +7,7 @@
 }
 table{
     margin:  50px 100px;
-    width:calc(100% - 200px);
+    width:calc(100% - 200px) !important;
     border: 1px solid #eaebf0;
 }
 table th,table td{
@@ -26,4 +26,13 @@ table th,table td{
 .search-icon {
   color: rgba(161, 165, 183, 1);
 
+}
+table .ant-btn-variant-solid {
+    min-width: 0px;
+}
+.ant-table-cell{
+    background-color: rgb(255 255 255) !important;
+}
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none !important;
 }
