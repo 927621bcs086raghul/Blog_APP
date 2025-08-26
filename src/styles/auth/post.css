@@ -10,10 +10,20 @@ table{
     width:calc(100% - 200px);
     border: 1px solid #eaebf0;
 }
-table th{
+table th,table td{
     font-weight: 400;
     color: #3f4254;
     text-align: left;
     padding: 21px;
+    border-bottom: #3f4254;
 }
 
+.input-search-post{
+    background-color: rgba(249, 249, 249, 1);
+    border: none;
+
+}
+.search-icon {
+  color: rgba(161, 165, 183, 1);
+
+}

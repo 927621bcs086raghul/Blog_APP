@@ -32,3 +32,14 @@ export const deletePost = (postId) => {
     },
   });
 };
+
+export const createPost = (token,formData) =>{
+  return API.post("/posts/create",formData,{
+    headers:{
+      Authorization:`Bearer ${token}`,
+      "Content-Type": "multipart/form-data",
+    },
+  }
+
+  )
+}

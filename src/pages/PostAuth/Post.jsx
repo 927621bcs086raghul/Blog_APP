@@ -1,10 +1,12 @@
 import React, { useState } from 'react'
 import Header from "../../components/dashboard/Header";
-import { Button, Flex,Input,Modal,Spin,Skeleton } from 'antd';
+import { Button, Flex,Input,Modal,Spin,Table } from 'antd';
 import '../../styles/auth/post.css'
 import { useDispatch, useSelector } from "react-redux";
 import {fetchPostsRequest,togglePublishRequest,deletePostRequest} from "../../redux/PostAuth/slice"; 
 import CreatePost from './CreatePost';
+import { SearchOutlined } from "@ant-design/icons";
+
 const Post = () => {
   
   const dispatch = useDispatch();
@@ -26,6 +28,8 @@ const Post = () => {
     setCreatePost(true);
   }
 
+
+  
   return (
     <div>
       <Header/>
@@ -34,12 +38,15 @@ const Post = () => {
         <h2>posts</h2>
           <Flex gap={"10px"}>
           <Input
-            placeholder="Search posts..."
+          
+            placeholder="Search "
             value={search}
+            className='input-search-post'
             onChange={(e) => {
               setSearch(e.target.value);
               setPage(1); 
             }}
+            prefix={<SearchOutlined className="search-icon"  />}
           />
           <Button type='primary' onClick={handleCreate}>Create</Button>
           </Flex>
@@ -113,11 +120,15 @@ const Post = () => {
           </div>
         )}
       <Modal
-                  open={createPost}
-                  
-                >
-                  <CreatePost/>
-                </Modal>
+          open={createPost}
+          footer={null}
+          closable={false}
+          centered
+        >
+        <CreatePost
+            isModalOpen={createPost} 
+            handleCancel={() => setCreatePost(false)} /> 
+      </Modal>
       
     </div>
   )
