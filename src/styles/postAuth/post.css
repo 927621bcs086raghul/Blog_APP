@@ -1,0 +1,49 @@
+.post-header{
+    margin:50px  100px 0px;
+}
+
+.post-header h2{
+    margin: 0;
+}
+table{
+    margin:  50px 100px 0px;
+    width:calc(100% - 200px) !important;
+    border: 2px solid #eaebf0;
+}
+table th,table td{
+    font-weight: 400;
+    color: #a1a5b7;
+    text-align: left;
+    padding: 21px;
+    border-bottom: 2px solid #eaebf0 !important;
+
+}
+
+.input-search-post{
+    background-color: rgba(249, 249, 249, 1);
+    border: none;
+
+}
+.search-icon {
+  color: rgba(161, 165, 183, 1);
+
+}
+table .ant-btn-variant-solid {
+    min-width: 0px;
+}
+.ant-table-cell{
+    background-color: rgb(255 255 255) !important;
+}
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+ .ant-pagination{
+ margin: 0px 100px !important;
+}
+.ant-typography{
+    color: rgba(161, 165, 183, 1);
+
+}
+.ant-table-tbody .ant-table.cell{
+    color: rgba(161, 165, 183, 1);
+}

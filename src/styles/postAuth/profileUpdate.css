@@ -1,0 +1,111 @@
+
+
+.input-field{
+  background-color: #f1f1f2;;
+}
+
+.profile-head  {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.profile-head p {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  color: rgba(63, 66, 84, 1);
+
+}
+
+.profile-head svg {
+  font-size: 20px;
+  cursor: pointer;
+  color: #555;
+  transition: color 0.2s;
+}
+
+.profile-head svg:hover {
+  color: #1890ff;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; 
+}
+
+.profile-form-item .ant-input {
+  width: 375.5px;
+  height: 48px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  box-sizing: border-box;    
+  border: none;
+}
+
+
+
+/* Buttons container */
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 375.5px;
+  height: 48px;
+  margin-top: 20px;
+}
+
+/* Buttons styling */
+.form-buttons .ant-btn {
+  border-radius: 8px;
+  padding: 6px 20px;
+  height: 48px;
+  font-weight: 500;
+  border:none;
+  min-width: 100px;
+}
+.ant-form-item .ant-form-item-label >label.ant-form-item-required::before {
+    display: none;
+}
+.ant-form-item .ant-form-item-label >label.ant-form-item-required::after {
+    color: #150909 ;
+    visibility: visible;
+    font-size: 14px ;
+    font-family: SimSun, sans-serif ;
+    display: inline-block ;
+    content: "*";
+    
+}
+.input-field .ant-btn{
+  min-width: 0px;
+  padding: 10px;
+}
+.input-field{
+  padding: 0px 5px ;
+  border-radius: 8px;
+}
+#profileUpdate_img_url{
+  border:none;
+  background-color: #f1f1f2;
+      display: flex;
+    align-items: center;
+    width: 375.5px;
+    border-radius: 8px;
+}
+.cancel-button {
+  color:#8c8c8c;
+  background-color: #f1f1f2;
+}
+.cancel-button .ant-btn span{
+  color: rgb(140 140 140);
+}
+.ant-upload .ant-btn{
+  min-width: 100px;
+  padding: 10px;
+  margin-right: 10px;
+}
+.cancel-button  span{
+  color: #8c8c8c;
+}
