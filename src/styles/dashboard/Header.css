@@ -22,7 +22,7 @@
 
 .ant-flex .ant-btn-variant-solid,
 .page-navigater .ant-btn {
-    min-width: 100px;
+    min-width: 50px;
     font-weight: 500;
     border-radius: 6px;
 }

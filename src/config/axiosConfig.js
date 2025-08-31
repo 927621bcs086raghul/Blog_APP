@@ -13,8 +13,6 @@ API.interceptors.response.use(
   },
   (error) => {
     if (error.response && error.response.status === 401) {
-      console.log("Unauthorized! Logging out...");
-
       localStorage.removeItem("token");
       localStorage.removeItem("user");
 

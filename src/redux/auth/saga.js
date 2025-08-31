@@ -48,6 +48,7 @@ function* handleRegister(action) {
 }
 
 function* handleLogin(action) {
+  console.log(action)
   try {
     const response = yield call(loginUser, action.payload);
 

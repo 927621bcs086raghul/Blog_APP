@@ -2,19 +2,18 @@ import React from "react";
 import { Modal, Form, Input, Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
-import { createPostRequest } from "../../redux/PostAuth/slice";
+import { createPostRequest,fetchPostsRequest } from "../../redux/PostAuth/slice";
 
 const CreatePost = ({ isModalOpen, handleCancel }) => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();
-  const { loading } = useSelector((state) => state.posts); 
-
+  const {posts, loading } = useSelector((state) => state.posts); 
+ 
   const onFinish = (values) => {
     const formData = new FormData();
-    formData.append("file", values.file);
+    formData.append("file", values.file); 
     formData.append("title", values.title);
     formData.append("content", values.content);
-
     dispatch(createPostRequest(formData));
     form.resetFields();
     handleCancel();
@@ -101,6 +100,7 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
           </Button>
         </div>
       </Form>
+            
     </div>
   );
 };

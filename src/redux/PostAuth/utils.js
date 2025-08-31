@@ -1,5 +1,6 @@
 import { ApiProvider } from "@reduxjs/toolkit/query/react";
 import { API } from "../../config/axiosConfig";
+import authSaga from "../auth/saga";
 
 
 export const getPosts = (params) => {
@@ -51,5 +52,41 @@ export const createPost = (token,formData) =>{
     },
   }
 
+  )
+}
+
+export const getPostById = (token,postId) =>{
+  return API.get(`/posts/${postId}`,{
+  postId,
+  headers:{
+    Authorization:`Bearer ${token}`
+  }
+
+})
+}
+export const updatePostById = (postId,token,formData) =>{
+  return API.put(`/posts/${postId}`,
+    formData,{
+    headers:{
+      Authorization:`Bearer ${token}`,
+      "Content-Type": "multipart/form-data",
+    }
+  }
+  )
+}
+
+
+export const addComment = (postId,data,token)=>{
+
+  console.log("postId",postId);
+  console.log("data",data)
+  console.log("token",token)
+
+  return API.post(`posts/${postId}/comments`,
+    data,{
+      headers:{
+        Authorization:`Bearer ${token}`
+      }
+    }
   )
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import '../../styles/auth/profileUpdate.css';
+import '../../styles/postAuth/profileUpdate.css';
 import { Form, Input, Button, message, Upload } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
 import { profileUpdateRequest } from '../../redux/auth/slice';
@@ -20,19 +20,10 @@ const ProfileUpdate = () => {
     formData.append("last_name", values.last_name);
 
     if (values.img_url) {
-      console.log(values.img_url)
         formData.append("file", file);  
     }
     dispatch(profileUpdateRequest(formData));
-    
-      const newUser = {
-        ...user,
-        first_name: values.first_name,
-        last_name:values.last_name,
-        img_url: file,
-      };
 
-    localStorage.setItem("user", JSON.stringify(newUser));
     navigate('/dashboard');
   };
 

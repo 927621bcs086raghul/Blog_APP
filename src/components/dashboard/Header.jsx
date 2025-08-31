@@ -17,13 +17,14 @@ const Header = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { error, loading, userProfile, user } = useSelector(state => state.auth);
+  const profileimage=user?.img_url;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
   const storedUser = localStorage.getItem('user');
   const users = storedUser ? JSON.parse(storedUser) : null;
-  console.log(users)
+
   // const user = JSON.parse(localStorage.getItem("user")) || {};
-  console.log(user)
+
   const [headerMenu, setHeaderMenu] = useState(
     location.pathname.includes("posts") ? "posts" : "dashboard"
   );
@@ -72,10 +73,6 @@ const Header = () => {
       formData.append("file", values.file);
     }
     dispatch(profileUpdateRequest(formData));
-
-    console.log("Payload:", values); // should show file: File {}
-    console.log("FormData file:", values.file); // should show File
-
 
 
   };
@@ -198,12 +195,10 @@ const Header = () => {
             </div>
           </Form>
         </Modal>
-        {/* Right: Profile Avatar */}
-        {console.log({ user, userProfile, url: userProfile?.img_url })}
         <Dropdown menu={{ items: dropdownItems }} trigger={['hover']} arrow={{ pointAtCenter: true }} >
           <Avatar
             className="profile-button"
-            src={user?.img_url} // fallback to default
+            src={profileimage } // fallback to default
           // src="https://mt-react-training.s3.ap-south-1.amazonaws.com/images/user/57/1756136241099_WhatsApp%20Image%202025-08-21%20at%2021.32.56.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=AKIAYZLC5I55ZIPIXLDC%2F20250825%2Fap-south-1%2Fs3%2Faws4_request&X-Amz-Date=20250825T153722Z&X-Amz-Expires=300&X-Amz-Signature=ce0d64b7569068e1ca10299c38168da14e638359647307b91d0788cff9effa47&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject"
 
           >

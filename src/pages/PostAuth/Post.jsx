@@ -1,18 +1,23 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import Header from "../../components/dashboard/Header";
-import { Button, Flex, Input, Modal, Spin, Table } from "antd";
-import "../../styles/auth/post.css";
+import { Button, Flex, Input, Modal, Spin, Table,Typography } from "antd";
+import "../../styles/postAuth/post.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchPostsRequest,
   togglePublishRequest,
   deletePostRequest,
+  resetPosts,
 } from "../../redux/PostAuth/slice";
 import CreatePost from "./CreatePost";
 import { SearchOutlined } from "@ant-design/icons";
+import ViewPost from "./ViewPost";
+import { useNavigate } from "react-router-dom";
+  const { Paragraph } = Typography;
 
 const Post = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const { posts, loading } = useSelector((state) => state.posts);
   const [page, setPage] = useState(1);
   const [size] = useState(25);
@@ -21,8 +26,8 @@ const Post = () => {
   const author_id = user?.id || 0;
   const params = { page, size, search };
   const [createPost, setCreatePost] = useState(false);
-
-  React.useEffect(() => {
+  
+    useEffect(() => {
     dispatch(fetchPostsRequest(params));
   }, [dispatch, page, search]);
 
@@ -31,10 +36,19 @@ const Post = () => {
   };
   var renderCount =0;
   const columns = (dispatch, params) => [
+    
     {
       title: "Post Name",
       dataIndex: "title",
       key: "title",
+      render: (text, record) => (
+    <Paragraph
+      style={{ cursor: "pointer"}}
+      onClick={() => navigate(`/post/${record.id}`)} 
+    >
+      {text} 
+    </Paragraph>
+  ),
     },
     {
       title: "Created at",
@@ -54,7 +68,7 @@ const Post = () => {
       render: (_, post) => {
 
       renderCount++;
-      console.log("Render count:", renderCount, "Post ID:", post.id);
+      if (!post || !post.author) return null;
         if (post.author.id !== author_id) return null; 
 
         return (
@@ -79,7 +93,7 @@ const Post = () => {
               danger
               style={{ marginLeft: 8 }}
               onClick={() =>
-                dispatch(deletePostRequest({ postId: post.id, meta: params }))
+                dispatch(deletePostRequest({ postId: post.id }))
               }
             >
               Delete
@@ -89,7 +103,6 @@ const Post = () => {
       },
     },
   ];
-
   return (
     <div>
       <Header />
@@ -125,7 +138,7 @@ const Post = () => {
           rowKey="id"
           className="table-container"
           columns={columns(dispatch, params)}
-          dataSource={posts}
+          dataSource={Array.isArray(posts) ? posts : []} 
           pagination={{ pageSize: 6 }}
           locale={{
             emptyText: "No posts found",
