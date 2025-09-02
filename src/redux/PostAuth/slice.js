@@ -7,6 +7,8 @@ const postsSlice = createSlice({
     loading: false,
     singlePost: [],
     comment: [],
+    postsForTable:[],
+    defaultpost:false,
     defaultPostId: 0,
     error: null,
     meta: {},
@@ -14,6 +16,11 @@ const postsSlice = createSlice({
   },
   reducers: {
     fetchPostsRequest: (state, action) => {
+      state.loading = true;
+      state.error = null;
+      
+    },
+    fetchPostsRequestForDashboard: (state, action) => {
       state.loading = true;
       state.error = null;
     },
@@ -31,6 +38,8 @@ const postsSlice = createSlice({
       state.defaultPostId = posts[0].id;
       state.meta = meta;
       state.total = meta.total;
+      state.defaultpost=false;
+
     },
     fetchPostsSuccess: (state, action) => {
       state.loading = false;
@@ -40,6 +49,14 @@ const postsSlice = createSlice({
       {console.log(state.meta)}
       {console.log(state.posts)}
     },
+    fetchPostsSuccessForTable: (state, action) => {
+      state.loading = false;
+      state.posts = action.payload.posts;
+      state.meta = action.payload.meta;
+      state.postsForTable = action.payload.posts;
+
+    },
+
     fetchPostsFailure: (state, action) => {
       state.loading = false;
       state.error = action.payload;
@@ -73,9 +90,6 @@ const postsSlice = createSlice({
     },
     createPostSuccess: (state, action) => {
       state.loading = false;
-      state.posts.unshift(action.payload);
-      debugger;
-      console.log(state.posts);
     },
     createPostFailure: (state, action) => {
       state.loading = false;
@@ -147,6 +161,7 @@ const postsSlice = createSlice({
     },
     addCommentRequest: (state, action) => {},
     addCommentSuccess: (state, action) => {
+      debugger
       state.comment = action.payload.data;
     },
     addCommentFialure: (state, action) => {
@@ -159,8 +174,10 @@ const postsSlice = createSlice({
 export const {
   fetchPostsRequest,
   fetchPostsSuccess,
+  fetchPostsSuccessForTable,
   fetchPostsFailure,
   resetPosts,
+  fetchPostsRequestForDashboard,
   fetchPostsSuccessForDashBoard,
   togglePublishSuccess,
   togglePublishRequest,

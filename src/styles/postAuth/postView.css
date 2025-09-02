@@ -34,3 +34,11 @@
 .post-details .ant-typography{
     color: rgb(94 98 120);
 }
+@media(min-width:310px) and (max-width:500px){
+ .view-post .view-post-detail .ant-flex .ant-flex{
+gap:0px !important
+}
+.post-details .ant-avatar{
+    width: auto;
+}
+}

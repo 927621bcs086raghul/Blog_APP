@@ -12,7 +12,9 @@ import {
 import {
   fetchPostsRequest,
   fetchPostsSuccess,
+  fetchPostsSuccessForTable,
   fetchPostsFailure,
+  fetchPostsRequestForDashboard,
   fetchPostsSuccessForDashBoard,
   togglePublishRequest,
   togglePublishFailure,
@@ -50,8 +52,8 @@ function* handlecreatePost(action) {
     const token = localStorage.getItem("token");
     const response = yield call(createPost, token, action.payload);
     yield put(createPostSuccess(response.data));
-    
-    
+    yield put(fetchPostsRequest({page:1,size:7}));
+    message.success("Post created successfully!");
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to create posts";
     yield put(createPostFailure(errorMsg));
@@ -62,7 +64,7 @@ function* handleFetchPosts(action) {
   try {
     const response = yield call(getPosts, action.payload);
     yield put(
-      fetchPostsSuccess({
+      fetchPostsSuccessForTable({
         posts: response.data.data,
         meta: response.data.meta,
       })
@@ -106,7 +108,7 @@ function* handleDeletePost(action) {
 function* handleTogglePublish(action) {
   const { postId, isPublished } = action.payload;
   const token = localStorage.getItem("token");
-  const user = JSON.parse(localStorage.getItem("user"));
+  // const user = JSON.parse(localStorage.getItem("user"));
   if (!isPublished) {
     try {
       yield call(togglePostPublish, token, postId, isPublished);
@@ -135,7 +137,7 @@ function* handleToggleByIdPublish(action) {
   const { postId, isPublished } = action.payload;
   console.log(isPublished);
   const token = localStorage.getItem("token");
-  const user = JSON.parse(localStorage.getItem("user"));
+  // const user = JSON.parse(localStorage.getItem("user"));
   if (!isPublished) {
     try {
       const response = yield call(
@@ -236,5 +238,6 @@ export default function* postsSaga() {
   yield takeLatest(UpdatePostRequest.type, handlePostUpdate);
   yield takeLatest(togglePublishByIdRequest.type, handleToggleByIdPublish);
   yield takeLatest(fetchPostByIdRequestForcontent.type,handleFetchPostForContent);
+  yield takeLatest(fetchPostsRequestForDashboard.type,handleFetchPostsForDashBoard);
   yield takeLatest(addCommentRequest.type,handleAddComment);
 }

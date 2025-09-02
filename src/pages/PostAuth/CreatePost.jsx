@@ -15,6 +15,8 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
     formData.append("title", values.title);
     formData.append("content", values.content);
     dispatch(createPostRequest(formData));
+    dispatch(fetchPostsRequest({ page: 1, size: 25, search: "" }));
+  form.resetFields();
     form.resetFields();
     handleCancel();
   };
@@ -45,9 +47,10 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
         <Form.Item
           label="Choose image"
           name="file"
+          
           rules={[{ required: true, message: "Please upload a file!" }]}
           getValueFromEvent={(e) => {
-            if (e && e.target && e.target.files && e.target.files.length > 0) {
+            if ( e?.target?.files?.length > 0) {
               return e.target.files[0];
             }
             return null;
@@ -55,14 +58,13 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
         >
           <div className="file-input-wrapper">
             <span className="file-name">
-              {form.getFieldValue("file")
-                ? form.getFieldValue("file").name
-                : ""}
+               {form.getFieldValue("file")?.name || ""}
             </span>
             <label className="choose-btn">
               Choose File
               <input
                 type="file"
+                
                 accept="*/*"
                 hidden
                 onChange={(e) => {

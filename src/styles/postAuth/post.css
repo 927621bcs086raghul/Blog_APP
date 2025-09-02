@@ -1,5 +1,6 @@
 .post-header{
     margin:50px  100px 0px;
+    position: relative;
 }
 
 .post-header h2{
@@ -38,12 +39,36 @@ table .ant-btn-variant-solid {
   display: none !important;
 }
  .ant-pagination{
- margin: 0px 100px !important;
+ margin: 10px 100px 0px 0px!important;
 }
-.ant-typography{
+.ant-table-cell .ant-typography{
     color: rgba(161, 165, 183, 1);
-
+    margin: 0px;
 }
 .ant-table-tbody .ant-table.cell{
     color: rgba(161, 165, 183, 1);
+}
+.ismobile-dashboard{
+    padding: 20px;
+}
+@media(min-width:310px) and (max-width:600px){
+    table{
+        margin:10px  auto ;
+    }
+    .post-header{
+        margin: 40px 40px 10px 40px;
+}
+}
+@media(min-width:600px) and (max-width:1000px){
+.post-header {
+    margin: 50px 50px 0px;
+}
+table {
+    margin: 50px 50px 0px;
+    width: calc(100% - 100px) !important;}
+    .ant-pagination {
+    margin: 10px 50px 0px 0px !important;
+}
+
+
 }

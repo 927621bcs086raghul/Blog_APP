@@ -15,7 +15,6 @@ API.interceptors.response.use(
     if (error.response && error.response.status === 401) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
-
       window.location.href = "/signin";
     }
     return Promise.reject(error);

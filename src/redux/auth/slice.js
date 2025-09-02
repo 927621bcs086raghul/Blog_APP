@@ -53,7 +53,6 @@ const authSlice = createSlice({
       state.user = action.payload;
       state.userProfile = action.payload.user;
       state.token = action.payload.token;
-      localStorage.setItem("user", JSON.stringify(action.payload.user));
     },
     registerFailure: (state, action) => {
       state.loading = false;

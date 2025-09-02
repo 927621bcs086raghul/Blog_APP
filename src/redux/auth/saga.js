@@ -29,7 +29,7 @@ function* handleRegister(action) {
     const response = yield call(registerUser, action.payload);
 
     localStorage.setItem("token", response.data.data.token);
-    localStorage.setItem("user", JSON.stringify(response.data.data.details));
+    // localStorage.setItem("user", JSON.stringify(response.data.data.details));
 
     yield put(
       registerSuccess({
@@ -53,7 +53,7 @@ function* handleLogin(action) {
     const response = yield call(loginUser, action.payload);
 
     localStorage.setItem("token", response.data.data.token);
-    localStorage.setItem("user", JSON.stringify(response.data.data.details));
+    // localStorage.setItem("user", JSON.stringify(response.data.data.details));
 
     yield put(
       loginSuccess({
@@ -105,7 +105,7 @@ function* handleProfile(action) {
     const response = yield call(profileUpdate, token, action.payload);
     yield put(profileUpdateSuccess(response.data));
     const updatedUser = response.data;
-    localStorage.setItem("userProfile", JSON.stringify(updatedUser));
+    // localStorage.setItem("user", JSON.stringify(updatedUser));
     message.success("Profile updated successfully");
   } catch (error) {
     const errorMsg =

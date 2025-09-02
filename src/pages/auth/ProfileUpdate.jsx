@@ -3,17 +3,19 @@ import { useDispatch, useSelector } from 'react-redux';
 import '../../styles/postAuth/profileUpdate.css';
 import { Form, Input, Button, message, Upload } from 'antd';
 import { CloseOutlined } from '@ant-design/icons';
-import { profileUpdateRequest } from '../../redux/auth/slice';
+import { profileUpdateRequest, } from '../../redux/auth/slice';
 import { useNavigate } from 'react-router-dom';
 
 const ProfileUpdate = () => {
   const dispatch = useDispatch();
-  const { loading } = useSelector((state) => state.auth);
+
+  // const user = JSON.parse(localStorage.getItem("user")) || {};
+  
+  const { loading,user } = useSelector((state) => state.auth);
   const [form] = Form.useForm();
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
-  const user = JSON.parse(localStorage.getItem("user")) || {};
   const onFinish = (values) => {
     const formData = new FormData();
     formData.append("first_name", values.first_name);

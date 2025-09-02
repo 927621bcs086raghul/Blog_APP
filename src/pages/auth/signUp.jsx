@@ -19,8 +19,10 @@ const SignUp = () => {
       }
     }, [error, dispatch]);
     const onFinish = (values) => {
-      dispatch(registerRequest({ ...values, navigate }));
-    };
+  // Remove password_confirmation before sending to backend
+  const { password_confirmation, ...payload } = values;
+  dispatch(registerRequest({ ...payload, navigate }));
+};
 
   return (
     <div className='sign-up'>

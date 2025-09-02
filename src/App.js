@@ -24,7 +24,7 @@ function AppRoutes() {
 
   return (
     <>
-      {/* <Routes >
+      <Routes >
         <Route path="/signin" element={<PublicRoute component={<SignIn />} />} />
         <Route path="/signup" element={<PublicRoute component={<SignUp />} />} />
         <Route path="/dashboard" element={<PrivateRoute component={<Dashboard />} />} />
@@ -32,13 +32,12 @@ function AppRoutes() {
         <Route path="/posts" element={<PrivateRoute component={<Post/>}/>}/>
         <Route path="/post/:id" element={<ViewPost />} />
         
-      </Routes> */}
-<Dashboard/>
-      {/* {background && (
+      </Routes>
+      {background && (
         <Routes>
           <Route path="/profile" element={<PrivateRoute component={<ProfileUpdate />} />} />
         </Routes>
-      )} */}
+      )}
     </>
   );
 }

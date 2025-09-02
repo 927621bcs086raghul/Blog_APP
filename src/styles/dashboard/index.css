@@ -23,10 +23,9 @@
   width: 700px !important;
   overflow-y: auto;
   max-height: calc(100vh - 164px);
-  margin : 50px 100px 0 20px;
+  margin : 50px 100px 20px 20px;
   padding: 20px;
   scrollbar-width: none; 
-  scrollbar-width: thin; 
   border-radius: 18px;
   border: 2px solid #f1f1f2;
 }
@@ -61,4 +60,27 @@ h3{
 }
 .comment-list .ant-list-item p{
 margin: 0;
+}
+
+.post-list-items{
+ cursor: pointer;
+}
+@media(min-width:500px) and (max-width:1000px){
+  .ant-layout-sider.sider-dashboard{
+    min-width: 300px !important ;
+    padding: 5px;
+    margin: 50px 20px;
+  }
+  .content-post-dashboard{
+    margin: 50px 10px;
+    padding: 5px;
+  }
+}
+@media (min-width:310px) and (max-width:500px) {
+  .ant-layout-header .ant-flex{
+    gap:0px !important;
+  }
+  .ant-menu-horizontal  .ant-menu-item{
+    padding-inline:0px ;
+  }
 }

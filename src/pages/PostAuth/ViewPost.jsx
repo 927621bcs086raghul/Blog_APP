@@ -1,4 +1,4 @@
-import { Avatar, Button, Flex, Typography, Form, Modal, Input } from "antd";
+import { Avatar, Button, Flex, Typography, Form, Modal, Input,Skeleton } from "antd";
 import React, { useEffect, useState } from "react";
 import "../../styles/postAuth/postView.css";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,9 +19,12 @@ const ViewPost = () => {
   const navigate = useNavigate();
   const [showButton,setShowButton]=useState(false)
   const { Paragraph } = Typography;
-  const { posts, loading } = useSelector((state) => state.posts);
-  const {user} =useSelector((state)=> state.auth);
-  
+  const { posts, loading,singlePost } = useSelector((state) => state.posts);
+  const {user} = useSelector((state)=> state.auth)
+  // // const {user} =useSelector((state)=> state.auth);
+  // const user = localStorage.getItem("user")
+  // ? JSON.parse(localStorage.getItem("user"))
+  // : null;
   const [form] = Form.useForm();
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -36,7 +39,12 @@ const ViewPost = () => {
     setIsModalOpen(true);
   };
    useEffect(() => {
-    if (user?.id && posts?.author?.id && user.id === posts.author.id) {
+    debugger
+    console.log("user",user);
+    console.log("posts",posts);
+    console.log("posts author id",posts?.author?.id);
+    console.log("user id",user?.id);
+    if (user?.data?.id && posts?.author?.id && user?.data?.id?.toString() === posts.author.id?.toString()) {
       setShowButton(true);
     } 
 
@@ -53,9 +61,20 @@ const ViewPost = () => {
       setIsModalOpen(false);
     }
   };
+  const authorId =
+  typeof posts.author === "string"
+    ? posts.author
+    : posts.author?.id;
   return (
     <div className="view-post">
       <div className="view-post-detail">
+         <Skeleton
+          avatar={{ size: 64, shape: "circle" }}
+          paragraph={{ rows: 3 }}
+          title
+          loading={loading}
+          active
+        >
         <Flex justify="space-between">
           <Button
             color="default"
@@ -68,7 +87,7 @@ const ViewPost = () => {
           </Button>
 
           <Flex gap="20px" justify="center" align="center">
-            {posts && user && posts.author?.id === user.id && (
+            {posts && user && authorId === user?.id && (
           <>
             <Button
               type="primary"
@@ -91,6 +110,7 @@ const ViewPost = () => {
                     isPublished: posts?.is_published,
                   })
                 );
+                dispatch(fetchPostByIdRequest(posts?.id));
               }}
             >
               {posts?.is_published ? "UnPublish" : "Publish"}
@@ -104,6 +124,7 @@ const ViewPost = () => {
           <h2>{posts?.title}</h2>
           <Paragraph>{posts?.content}</Paragraph>
         </Flex>
+        </Skeleton>
       </div>
       <Modal open={isModalOpen} footer={null} closable={false} centered>
         <div>

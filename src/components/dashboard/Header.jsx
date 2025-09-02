@@ -16,14 +16,15 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { error, loading, userProfile, user } = useSelector(state => state.auth);
-  const profileimage=user?.img_url;
+  const { error, loading, userProfile,user } = useSelector(state => state.auth);
+  console.log("userprofile",userProfile)
+  // const user = JSON.parse(localStorage.getItem("user")) || {};
+  console.log(user)
+  const profileimage=user?.img_url || user?.data?.img_url || userProfile?.img_url;  
+  console.log(profileimage);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
-  const storedUser = localStorage.getItem('user');
-  const users = storedUser ? JSON.parse(storedUser) : null;
 
-  // const user = JSON.parse(localStorage.getItem("user")) || {};
 
   const [headerMenu, setHeaderMenu] = useState(
     location.pathname.includes("posts") ? "posts" : "dashboard"

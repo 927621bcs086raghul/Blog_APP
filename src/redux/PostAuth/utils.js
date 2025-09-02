@@ -1,6 +1,5 @@
 import { ApiProvider } from "@reduxjs/toolkit/query/react";
 import { API } from "../../config/axiosConfig";
-import authSaga from "../auth/saga";
 
 
 export const getPosts = (params) => {
@@ -13,11 +12,9 @@ export const getPosts = (params) => {
   });
 };
 
-export const togglePostPublish = (token,postId ,isPublished) => {
+export const togglePostPublish = (token,postId ) => {
   return API.patch(
-    `/posts/${postId}/publish`,{
-      is_published: !isPublished, 
-    },
+    `/posts/${postId}/publish`,{},
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -81,7 +78,7 @@ export const addComment = (postId,data,token)=>{
   console.log("postId",postId);
   console.log("data",data)
   console.log("token",token)
-
+  
   return API.post(`posts/${postId}/comments`,
     data,{
       headers:{

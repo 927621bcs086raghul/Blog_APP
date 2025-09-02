@@ -1,54 +1,55 @@
-import React, { useState,useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../../components/dashboard/Header";
-import { Button, Flex, Input, Modal, Spin, Table,Typography } from "antd";
+import { Button, Flex, Input, Modal, Spin, Table, Typography } from "antd";
 import "../../styles/postAuth/post.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchPostsRequest,
   togglePublishRequest,
   deletePostRequest,
-  resetPosts,
 } from "../../redux/PostAuth/slice";
 import CreatePost from "./CreatePost";
 import { SearchOutlined } from "@ant-design/icons";
-import ViewPost from "./ViewPost";
+
 import { useNavigate } from "react-router-dom";
-  const { Paragraph } = Typography;
+const { Paragraph } = Typography;
 
 const Post = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { posts, loading } = useSelector((state) => state.posts);
+  const { posts, loading, meta } = useSelector((state) => state.posts);
+  const { user } = useSelector((state) => state.auth);
+
+  console.log(user);
   const [page, setPage] = useState(1);
-  const [size] = useState(25);
+  const [size] = useState(7);
   const [search, setSearch] = useState("");
-  const user = JSON.parse(localStorage.getItem("user"));
+  // const user = JSON.parse(localStorage.getItem("user"));
   const author_id = user?.id || 0;
   const params = { page, size, search };
   const [createPost, setCreatePost] = useState(false);
-  
-    useEffect(() => {
+
+  useEffect(() => {
     dispatch(fetchPostsRequest(params));
   }, [dispatch, page, search]);
 
   const handleCreate = () => {
     setCreatePost(true);
   };
-  var renderCount =0;
+  var renderCount = 0;
   const columns = (dispatch, params) => [
-    
     {
       title: "Post Name",
       dataIndex: "title",
       key: "title",
       render: (text, record) => (
-    <Paragraph
-      style={{ cursor: "pointer"}}
-      onClick={() => navigate(`/post/${record.id}`)} 
-    >
-      {text} 
-    </Paragraph>
-  ),
+        <Paragraph
+          style={{ cursor: "pointer" }}
+          onClick={() => navigate(`/post/${record.id}`)}
+        >
+          {text}
+        </Paragraph>
+      ),
     },
     {
       title: "Created at",
@@ -66,10 +67,9 @@ const Post = () => {
       title: "Actions",
       key: "actions",
       render: (_, post) => {
-
-      renderCount++;
-      if (!post || !post.author) return null;
-        if (post.author.id !== author_id) return null; 
+        renderCount++;
+        if (!post || !post.author) return null;
+        if (post.author.id !== author_id) return null;
 
         return (
           <>
@@ -80,7 +80,6 @@ const Post = () => {
                   togglePublishRequest({
                     postId: post.id,
                     isPublished: post.is_published,
-                  
                   })
                 );
               }}
@@ -92,9 +91,7 @@ const Post = () => {
               type="primary"
               danger
               style={{ marginLeft: 8 }}
-              onClick={() =>
-                dispatch(deletePostRequest({ postId: post.id }))
-              }
+              onClick={() => dispatch(deletePostRequest({ postId: post.id }))}
             >
               Delete
             </Button>
@@ -103,6 +100,7 @@ const Post = () => {
       },
     },
   ];
+  
   return (
     <div>
       <Header />
@@ -126,25 +124,35 @@ const Post = () => {
           </Flex>
         </Flex>
       </div>
-      {loading ? (
+      {/* {loading ? (
         <div
           className="loading"
           style={{ textAlign: "center", padding: "20px" }}
+          
         >
           <Spin size="large" tip="Loading" />
         </div>
-      ) : (
+      ) : ( */}
         <Table
           rowKey="id"
           className="table-container"
+          loading={{ spinning: loading, tip: "Fetching data..." }}
           columns={columns(dispatch, params)}
-          dataSource={Array.isArray(posts) ? posts : []} 
-          pagination={{ pageSize: 6 }}
+          dataSource={Array.isArray(posts) ? posts : []}
+          pagination={{
+            current: page, // controlled current page
+            pageSize: size, // use your state size (6 or 7)
+            total: meta?.total || 0, // pass total from API meta
+            showSizeChanger: false, // disable size changer if not needed
+            onChange: (newPage) => {
+              setPage(newPage);
+            },
+          }}
           locale={{
             emptyText: "No posts found",
           }}
         />
-      )}
+      {/* )} */}
       <Modal open={createPost} footer={null} closable={false} centered>
         <CreatePost
           isModalOpen={createPost}
