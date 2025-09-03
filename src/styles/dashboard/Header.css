@@ -152,3 +152,6 @@
 .choose-btn:hover {
   background: #4096ff;
 }
+.comment-input{
+    max-width: 600px;
+}

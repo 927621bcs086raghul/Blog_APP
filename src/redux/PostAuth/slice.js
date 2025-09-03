@@ -9,7 +9,10 @@ const postsSlice = createSlice({
     comment: [],
     postsForTable:[],
     defaultpost:false,
+    commentStatus:false,
     defaultPostId: 0,
+    createPosts:false,
+    commentLoading:false,
     error: null,
     meta: {},
     total: 0,
@@ -86,21 +89,32 @@ const postsSlice = createSlice({
     },
     deletePostRequest: (state, action) => {},
     createPostRequest: (state, action) => {
+      state.createPosts =true;
       state.loading = true;
+    },
+    createPostModal:(state,action)=>{
+      state.createPosts=true;
+    },
+    createPostModalCancel:(state,action)=>{
+      state.createPosts=false;
     },
     createPostSuccess: (state, action) => {
       state.loading = false;
+      state.createPosts =false;
     },
     createPostFailure: (state, action) => {
       state.loading = false;
+      state.createPosts=false;
       state.error = action.payload;
     },
     fetchPostByIdRequest: (state, action) => {
       state.loading = true;
+      state.defaultpost=true;
       state.error = null;
     },
     fetchPostByIdSuccess: (state, action) => {
       state.loading = false;
+      state.defaultpost=false;
       state.posts = action.payload;
       state.singlePost = action.payload;
     },
@@ -113,10 +127,12 @@ const postsSlice = createSlice({
     },
     UpdatePostSuccess: (state, action) => {
       state.loading = false;
+      state.createPosts=false;
       state.posts = action.payload;
     },
     UpdatePostFailure: (state, action) => {
       state.loading = false;
+      state.createPosts=false;
       state.error = action.payload;
     },
     togglePublishByIdRequest: (state, action) => {
@@ -151,21 +167,56 @@ const postsSlice = createSlice({
     },
     fetchPostByIdRequestForcontent: (state, action) => {
       state.loading = true;
+      state.defaultpost=true;
     },
     fetchPostByIdSuccessForcontent: (state, action) => {
       state.loading = false;
+      state.defaultpost=false;
       state.singlePost = action.payload;
     },
     fetchPostByIdFailureForcontent: (state, action) => {
       state.loading = false;
     },
-    addCommentRequest: (state, action) => {},
+    addCommentRequest: (state, action) => {
+      state.commentLoading=true;
+      state.commentStatus=true;
+    },
     addCommentSuccess: (state, action) => {
-      debugger
+      state.commentLoading=false;
+      state.commentStatus=false;
+      console.log("commet",action.payload)
+      console.log(action.payload.data)
       state.comment = action.payload.data;
+      console.log(state.comment)
     },
     addCommentFialure: (state, action) => {
-      state.loading = false;
+      state.commentLoading=false;
+      state.error = action.error;
+    },
+    editCommentRequest: (state, action) => {
+      state.commentLoading=true;
+      state.commentStatus=true;
+    },
+    editCommentSuccess: (state, action) => {
+      state.commentLoading =false;
+      state.commentStatus =false;
+      state.comment = action.payload;
+    },
+    editCommentFialure: (state, action) => {
+      state.commentLoading=false;
+      state.error = action.error;
+    },
+    deleteCommentRequest: (state, action) => {
+      state.commentLoading=true;
+      state.commentStatus=true;
+    },
+    deleteCommentSuccess: (state, action) => {
+      state.commentLoading =false;
+      state.commentStatus =false;
+      state.comment = action.payload;
+    },
+    deleteCommentFialure: (state, action) => {
+      state.commentLoading=false;
       state.error = action.error;
     },
   },
@@ -189,6 +240,8 @@ export const {
   createPostFailure,
   createPostRequest,
   createPostSuccess,
+  createPostModal,
+  createPostModalCancel,
   fetchPostByIdFailure,
   fetchPostByIdRequest,
   fetchPostByIdSuccess,
@@ -207,6 +260,12 @@ export const {
   addCommentFialure,
   addCommentRequest,
   addCommentSuccess,
+  deleteCommentFialure,
+  deleteCommentRequest,
+  deleteCommentSuccess,
+  editCommentFialure,
+  editCommentRequest,
+  editCommentSuccess,
 } = postsSlice.actions;
 
 export default postsSlice.reducer;

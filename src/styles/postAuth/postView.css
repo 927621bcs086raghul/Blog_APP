@@ -22,7 +22,38 @@
     margin-top:20px;
 
 }
-.post-details .ant-avatar{
+.ant-input-group-addon {
+  /* Removes default padding from the addon container */
+  padding: 0;
+  border: 0;
+}
+
+.upload-label {
+  /* Styles the label to look like a button */
+  display: inline-block;
+  padding: 8px 15px;
+  background-color: #1890ff; /* Ant Design primary blue */
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.file-view-post{
+ width: 375px;
+
+}
+.upload-label:hover {
+  background-color: #40a9ff; /* A lighter blue for hover */
+}
+.ant-input-group-addon{
+    background: #ececed !important;
+}
+.ant-input-group >.ant-input:first-child{
+        height: 48px;
+    background: #ececed;
+    border-right: none;
+}
+.post-details .ant-image-img{
     width: calc((50vw));
     height:300px ;
     border-radius: 30px;

@@ -7,8 +7,8 @@
     margin: 0;
 }
 table{
-    margin:  50px 100px 0px;
-    width:calc(100% - 200px) !important;
+    margin:  0px 100px 0px;
+   width:calc(100% - 200px) !important;
     border: 2px solid #eaebf0;
 }
 table th,table td{
@@ -19,7 +19,29 @@ table th,table td{
     border-bottom: 2px solid #eaebf0 !important;
 
 }
-
+.ant-table-body::-webkit-scrollbar {
+  width: 0 !important;
+  background: transparent !important;
+}
+.ant-table-body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+table th{
+    border: none !important;
+}
+table td{
+    border-top: none !important;
+}
+table{
+    border-top: none;
+}
+table thead th{
+    border-top:2px solid #eaebf0 !important ;
+}
+.ant-table-wrapper .ant-table-thead > tr > th:first-child {
+    border-top-left-radius: 8px;
+}
 .input-search-post{
     background-color: rgba(249, 249, 249, 1);
     border: none;
@@ -51,9 +73,13 @@ table .ant-btn-variant-solid {
 .ismobile-dashboard{
     padding: 20px;
 }
+.ant-table-header{
+    margin-top: 50px;
+}
 @media(min-width:310px) and (max-width:600px){
     table{
         margin:10px  auto ;
+        width: 100% !important;
     }
     .post-header{
         margin: 40px 40px 10px 40px;

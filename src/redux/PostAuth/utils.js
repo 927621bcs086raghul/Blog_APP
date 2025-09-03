@@ -87,3 +87,28 @@ export const addComment = (postId,data,token)=>{
     }
   )
 }
+
+export const deleteComment = (postId,commentId,token) => {
+
+  console.log(commentId);
+  return API.delete(`posts/${postId}/comments/${commentId}`
+    ,
+    {headers:{
+      Authorization:`Bearer ${token}`
+    }}
+  )
+}
+
+export const editComment = (postId,commentId,value,token) => {
+
+  console.log(value);
+  return API.put(`posts/${postId}/comments/${commentId}`,{
+    content:value
+  }
+    ,
+    {headers:{
+      "Content-Type": "application/json",
+      Authorization:`Bearer ${token}`
+    }}
+  )
+}

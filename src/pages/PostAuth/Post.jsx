@@ -7,6 +7,7 @@ import {
   fetchPostsRequest,
   togglePublishRequest,
   deletePostRequest,
+  createPostModal,
 } from "../../redux/PostAuth/slice";
 import CreatePost from "./CreatePost";
 import { SearchOutlined } from "@ant-design/icons";
@@ -17,24 +18,25 @@ const { Paragraph } = Typography;
 const Post = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { posts, loading, meta } = useSelector((state) => state.posts);
+  const { posts, loading, meta ,createPosts} = useSelector((state) => state.posts);
   const { user } = useSelector((state) => state.auth);
 
   console.log(user);
   const [page, setPage] = useState(1);
-  const [size] = useState(7);
+  const [size, setSize] = useState(7); // default page size
   const [search, setSearch] = useState("");
   // const user = JSON.parse(localStorage.getItem("user"));
   const author_id = user?.id || 0;
   const params = { page, size, search };
+
   const [createPost, setCreatePost] = useState(false);
 
   useEffect(() => {
     dispatch(fetchPostsRequest(params));
-  }, [dispatch, page, search]);
+  }, [dispatch, page, size, search]); // add size to dependencies
 
   const handleCreate = () => {
-    setCreatePost(true);
+    dispatch(createPostModal());
   };
   var renderCount = 0;
   const columns = (dispatch, params) => [
@@ -136,24 +138,27 @@ const Post = () => {
         <Table
           rowKey="id"
           className="table-container"
-          loading={{ spinning: loading, tip: "Fetching data..." }}
+          loading={{ spinning: loading }}
           columns={columns(dispatch, params)}
           dataSource={Array.isArray(posts) ? posts : []}
           pagination={{
-            current: page, // controlled current page
-            pageSize: size, // use your state size (6 or 7)
-            total: meta?.total || 0, // pass total from API meta
-            showSizeChanger: false, // disable size changer if not needed
-            onChange: (newPage) => {
+            current: page,
+            pageSize: size,
+            total: meta?.total || 0,
+            showSizeChanger: true, 
+            pageSizeOptions: ["10", "20", "50", "100"],
+            onChange: (newPage, newSize) => {
               setPage(newPage);
+              setSize(newSize); 
             },
           }}
+          scroll={{ y: 54 * 7 + 54 }}
           locale={{
             emptyText: "No posts found",
           }}
         />
       {/* )} */}
-      <Modal open={createPost} footer={null} closable={false} centered>
+      <Modal open={createPosts} footer={null} closable={false} centered>
         <CreatePost
           isModalOpen={createPost}
           handleCancel={() => setCreatePost(false)}

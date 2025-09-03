@@ -10,11 +10,15 @@
   flex-basis: inherit !important;
   background-color: #fff;
   margin: 50px 0px 50px 100px;
-  padding: 20px;
+  padding: 0px 20px 20px 20px;
   scrollbar-width: none; 
   border-radius: 18px;
   border: 2px solid #f1f1f2;
   scrollbar-gutter: stable;
+}
+.sider-head-fixed{
+  background: #fff;
+  padding-top:20px;
 }
 .layout-dashboard{
   background-color: #fff !important;
@@ -65,6 +69,16 @@ margin: 0;
 .post-list-items{
  cursor: pointer;
 }
+.post-list-items.active-post {
+  background-color: #f0f2f5; /* The same color to make it "stick" */
+}
+.anticon{
+  align-items: flex-start;
+  color: #919eb1;
+}
+.comment-icon{
+  margin: 0 0 10px 10px;
+}
 @media(min-width:500px) and (max-width:1000px){
   .ant-layout-sider.sider-dashboard{
     min-width: 300px !important ;
@@ -72,7 +86,7 @@ margin: 0;
     margin: 50px 20px;
   }
   .content-post-dashboard{
-    margin: 50px 10px;
+    margin: 50px 10px ;
     padding: 5px;
   }
 }
@@ -82,5 +96,17 @@ margin: 0;
   }
   .ant-menu-horizontal  .ant-menu-item{
     padding-inline:0px ;
+  }
+  .ant-layout{
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ant-layout-sider.sider-dashboard{
+            margin: auto;
+        margin-top: 20px;
+         min-width: 310px !important;
+  }
+  .content-post-dashboard{
+           margin: 10px;
   }
 }

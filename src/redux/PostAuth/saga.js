@@ -8,7 +8,10 @@ import {
   getPostById,
   updatePostById,
   addComment,
+  deleteComment,
+  editComment,
 } from "./utils";
+import {getProfileDetails} from '../auth/slice'
 import {
   fetchPostsRequest,
   fetchPostsSuccess,
@@ -44,6 +47,12 @@ import {
   addCommentFialure,
   addCommentRequest,
   addCommentSuccess,
+  deleteCommentFialure,
+  deleteCommentRequest,
+  deleteCommentSuccess,
+  editCommentFialure,
+  editCommentRequest,
+  editCommentSuccess,
 } from "./slice";
 import { message } from "antd";
 
@@ -144,7 +153,6 @@ function* handleToggleByIdPublish(action) {
         togglePostPublish,
         token,
         postId,
-        isPublished
       );
       yield put(togglePublishByIdSuccess(action.payload));
       yield put(fetchPostByIdSuccess(response.data.data));
@@ -193,6 +201,7 @@ function* handleFetchPostForContent(action) {
     yield put(fetchPostByIdSuccessForcontent(response.data));
   } catch (error) {
     yield put(fetchPostByIdFailure(action.payload));
+    yield put()
     const errorMsg = error?.response?.data?.message || "Failed to publish";
     message.error(errorMsg);
   }
@@ -204,11 +213,18 @@ function* handlePostUpdate(action) {
 
   try {
     const responce = yield call(updatePostById, postId, token, data);
-    console.log(responce.data.data);
-    yield put(togglePublishByIdSuccess(responce.data));
+    // Update the post in the store
+    yield put(UpdatePostSuccess(responce.data.data));
+    // Refetch the updated post
+    yield put(fetchPostByIdRequest({ postId }));
+    // Optionally update profile details
+    yield put(getProfileDetails());
+    // Optionally close the modal (if you have an action for that)
+    // yield put(createPostModalCancel());
+    message.success("Post updated successfully!");
   } catch (error) {
     yield put(UpdatePostFailure(action.payload));
-    const errorMsg = error?.response?.data?.message || "Failed to publish";
+    const errorMsg = error?.response?.data?.message || "Failed to update post";
     message.error(errorMsg);
   }
 }
@@ -223,7 +239,40 @@ function* handleAddComment(action) {
     yield put(addCommentSuccess(response));
   } catch(error) {
     yield put(addCommentFialure(error));
-    const errorMsg = error?.response?.data?.message || "Failed to publish";
+    const errorMsg = error?.response?.data?.message || "Failed to add comment";
+    message.error(errorMsg);
+  }
+}
+
+function* handleDeleteComment(action){
+  const token = localStorage.getItem("token");
+
+  console.log(action.payload);
+  try{
+    const response = yield call(deleteComment,action.payload.postId,action.payload.commentId,token);
+    yield put(deleteCommentSuccess(response));
+    message.success("commment deleted successfully");
+  }
+  catch(error){
+     yield put(deleteCommentFialure(error));
+    const errorMsg = error?.response?.data?.message || "Failed to delete comment";
+    message.error(errorMsg);
+  } 
+
+
+}
+function* handleEditComment(action){
+  const token = localStorage.getItem("token");
+
+  console.log(action.payload)
+  try{
+    const response = yield call(editComment,action.payload.postId,action.payload.commentId,action.payload.value,token);
+    yield put(editCommentSuccess(response));
+    message.success("comment edited successfully");
+  }
+  catch(error){
+     yield put(editCommentFialure(error));
+    const errorMsg = error?.response?.data?.message || "Failed to edit comment";
     message.error(errorMsg);
   }
 }
@@ -240,4 +289,6 @@ export default function* postsSaga() {
   yield takeLatest(fetchPostByIdRequestForcontent.type,handleFetchPostForContent);
   yield takeLatest(fetchPostsRequestForDashboard.type,handleFetchPostsForDashBoard);
   yield takeLatest(addCommentRequest.type,handleAddComment);
+  yield takeLatest(deleteCommentRequest.type,handleDeleteComment);
+  yield takeLatest(editCommentRequest.type,handleEditComment);
 }

@@ -1,4 +1,4 @@
-import { Avatar, Button, Flex, Typography, Form, Modal, Input,Skeleton } from "antd";
+import { Avatar, Button, Flex, Typography, Form, Modal, Input,Skeleton,Image } from "antd";
 import React, { useEffect, useState } from "react";
 import "../../styles/postAuth/postView.css";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,6 +7,8 @@ import {
   fetchPostByIdRequest,
   UpdatePostRequest,
   togglePublishByIdRequest,
+  createPostModal,
+  createPostModalCancel,
 } from "../../redux/PostAuth/slice";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -19,15 +21,16 @@ const ViewPost = () => {
   const navigate = useNavigate();
   const [showButton,setShowButton]=useState(false)
   const { Paragraph } = Typography;
-  const { posts, loading,singlePost } = useSelector((state) => state.posts);
-  const {user} = useSelector((state)=> state.auth)
+  const { posts, loading,singlePost,createPosts } = useSelector((state) => state.posts);
+  const {user} = useSelector((state)=> state.auth);
+  const[fileName,setFileName]= useState("");
   // // const {user} =useSelector((state)=> state.auth);
   // const user = localStorage.getItem("user")
   // ? JSON.parse(localStorage.getItem("user"))
   // : null;
   const [form] = Form.useForm();
   const [isModalOpen, setIsModalOpen] = useState(false);
-
+  const [selectedFile, setSelectedFile] = useState(null);
   useEffect(() => {
     dispatch(fetchPostByIdRequest({ postId: id , }));
   }, [dispatch, id]);
@@ -36,10 +39,10 @@ const ViewPost = () => {
     navigate("/posts");
   };
   const handleEdit = () => {
-    setIsModalOpen(true);
+    dispatch(createPostModal())
   };
    useEffect(() => {
-    debugger
+
     console.log("user",user);
     console.log("posts",posts);
     console.log("posts author id",posts?.author?.id);
@@ -51,20 +54,29 @@ const ViewPost = () => {
   }, [user, posts]);
   const onFinish = (values) => {
     const formData = new FormData();
-    formData.append("file", values.file);
+    formData.append("file", selectedFile);
     formData.append("title", values.title);
     formData.append("content", values.content);
 
     dispatch(UpdatePostRequest({ postId: posts.id, data: formData }));
-    if (!loading) {
-      
-      setIsModalOpen(false);
-    }
+
   };
   const authorId =
   typeof posts.author === "string"
     ? posts.author
     : posts.author?.id;
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+      // Update the form's internal state with the file object.
+      debugger
+      console.log(file)
+      setSelectedFile(file);
+      form.setFieldsValue({ file: file.name });
+      // Update the local state with the file's name for display purposes.
+      setFileName(file.name);
+    }
+  };
   return (
     <div className="view-post">
       <div className="view-post-detail">
@@ -110,7 +122,6 @@ const ViewPost = () => {
                     isPublished: posts?.is_published,
                   })
                 );
-                dispatch(fetchPostByIdRequest(posts?.id));
               }}
             >
               {posts?.is_published ? "UnPublish" : "Publish"}
@@ -120,17 +131,20 @@ const ViewPost = () => {
           </Flex>
         </Flex>
         <Flex vertical className="post-details" gap={"10px"}>
-          <Avatar src={posts?.img_url} alt={posts?.title}></Avatar>
+              <Image
+  src={posts?.img_url}
+  alt={posts?.title} // optional placeholder if image fails
+/>
           <h2>{posts?.title}</h2>
           <Paragraph>{posts?.content}</Paragraph>
         </Flex>
         </Skeleton>
       </div>
-      <Modal open={isModalOpen} footer={null} closable={false} centered>
+      <Modal open={createPosts} footer={null} closable={false} centered>
         <div>
           <div className="profile-head">
             <p>Update Post</p>
-            <CloseOutlined onClick={() => setIsModalOpen(false)} />
+            <CloseOutlined onClick={() => dispatch(createPostModalCancel())} />
           </div>
 
           <Form
@@ -139,7 +153,7 @@ const ViewPost = () => {
             className="profile-form"
             layout="vertical"
             onFinish={onFinish}
-            initialValues={{ title: posts?.title, content: posts?.content }}
+            initialValues={{ title: posts?.title, content: posts?.content ,file:posts?.img_url}}
           >
             <Form.Item
               label="title"
@@ -149,41 +163,30 @@ const ViewPost = () => {
             >
               <Input className="input-field" />
             </Form.Item>
-            <Form.Item
-              label="Choose image"
-              name="file"
-              rules={[{ required: true, message: "Please upload a file!" }]}
-              getValueFromEvent={(e) => {
-                if (
-                  e &&
-                  e.target &&
-                  e.target.files &&
-                  e.target.files.length > 0
-                ) {
-                  return e.target.files[0];
-                }
-                return null;
-              }}
-            >
-              <div className="file-input-wrapper">
-                <span className="file-name">
-                  {form.getFieldValue("file")
-                    ? form.getFieldValue("file").name
-                    : ""}
-                </span>
-                <label className="choose-btn">
-                  Choose File
-                  <input
-                    type="file"
-                    accept="*/*"
-                    hidden
-                    onChange={(e) => {
-                      form.setFieldsValue({ file: e.target.files[0] });
-                    }}
-                  />
-                </label>
-              </div>
-            </Form.Item>
+             <Form.Item
+             className="file-view-post"
+          label="Choose image"
+          name="file"
+          rules={[{ required: true, message: "Please upload a file!" }]}
+        >
+          <Input
+            placeholder="No file selected"
+            readOnly
+            value={fileName}
+            addonAfter={
+              <label htmlFor="file-upload" className="upload-label">
+                Choose Image
+                <input
+                  id="file-upload"
+                  type="file"
+                  hidden
+                  accept="image/*"
+                  onChange={handleFileChange}
+                />
+              </label>
+            }
+          />
+        </Form.Item>
 
             <Form.Item
               label="Content"
@@ -199,7 +202,7 @@ const ViewPost = () => {
             <div className="form-buttons">
               <Button
                 type="default"
-                onClick={() => setIsModalOpen(false)}
+                onClick={() => dispatch(createPostModalCancel())}
                 className="cancel-button"
               >
                 Cancel

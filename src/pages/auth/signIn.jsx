@@ -42,13 +42,15 @@ const SignIn = () => {
               { type: 'email', message: 'Please enter a valid email!' }
             ]}
           >
-            <Input placeholder="Email" type="email" />
+            <Input placeholder="Email" type="email" autoComplete="username" />
           </Form.Item>
           <Form.Item
             name="password"
-            rules={[{ required: true, message: 'Please enter your password!' }]}
+            rules={[{ required: true, message: 'Please enter your password!' },
+                { min: 7, message: "Password must be at least 7 characters!" }
+            ]}
           >
-            <Input.Password placeholder='Password'/>
+            <Input.Password placeholder='Password' autoComplete="current-password"/>
           </Form.Item>
 
           <Flex justify="space-between" align="center">
@@ -68,7 +70,7 @@ const SignIn = () => {
               className='login-navigate' 
               onClick={() => navigate("/signup")}
             >
-              Sign up
+              {" Sign up"}
             </span>
           </p>
         </Form>

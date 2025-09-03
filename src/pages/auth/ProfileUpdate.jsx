@@ -16,6 +16,8 @@ const ProfileUpdate = () => {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
   const [fileName, setFileName] = useState("");
+    const [selectedFile, setSelectedFile] = useState(null);
+  
   const onFinish = (values) => {
     const formData = new FormData();
     formData.append("first_name", values.first_name);
@@ -32,7 +34,18 @@ const ProfileUpdate = () => {
   const handleCancel = () => {
     navigate('/dashboard');
   };
-
+  const handleFileChange = (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      const file = e.target.files[0];
+      // Update the form's internal state with the file object.
+      debugger
+      console.log(file)
+      setSelectedFile(file);
+      form.setFieldsValue({ file: file.name });
+      // Update the local state with the file's name for display purposes.
+      setFileName(file.name);
+    }
+  };
   return (
       <div className='profile-update'>
         <div className="profile-head">

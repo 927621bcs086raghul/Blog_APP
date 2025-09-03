@@ -59,7 +59,9 @@ const SignUp = () => {
 
           <Form.Item
             name="password"
-            rules={[{ required: true, message: 'Please enter your password!' }]}
+            rules={[{ required: true, message: 'Please enter your password!' }
+              ,  { min: 7, message: "Password must be at least 7 characters!" }
+            ]}
           >
             <Input.Password placeholder='Password'/>
           </Form.Item>
@@ -69,6 +71,7 @@ const SignUp = () => {
             dependencies={['password']}
             rules={[
               { required: true, message: 'Please confirm your password!' },
+                { min: 7, message: "Password must be at least 7 characters!" },
               ({ getFieldValue }) => ({
                 validator(_, value) {
                   if (!value || getFieldValue('password') === value) {
