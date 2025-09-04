@@ -23,7 +23,7 @@ const Post = () => {
 
   console.log(user);
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(7); // default page size
+  const [size, setSize] = useState(10); // default page size
   const [search, setSearch] = useState("");
   // const user = JSON.parse(localStorage.getItem("user"));
   const author_id = user?.id || 0;
@@ -146,7 +146,7 @@ const Post = () => {
             pageSize: size,
             total: meta?.total || 0,
             showSizeChanger: true, 
-            pageSizeOptions: ["10", "20", "50", "100"],
+            pageSizeOptions: ["5","10", "20", "50", "100"],
             onChange: (newPage, newSize) => {
               setPage(newPage);
               setSize(newSize); 

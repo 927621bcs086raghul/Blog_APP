@@ -1,15 +1,14 @@
 import React,{useState} from "react";
-import { Modal, Form, Input, Button } from "antd";
+import {  Form, Input, Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
 import { createPostRequest,fetchPostsRequest ,createPostModalCancel} from "../../redux/PostAuth/slice";
 import { Upload } from "antd";
-import { UploadOutlined } from "@ant-design/icons";
 
 const CreatePost = ({ isModalOpen, handleCancel }) => {
   const [form] = Form.useForm();
   const dispatch = useDispatch();
-  const {posts, loading } = useSelector((state) => state.posts); 
+  const { loading } = useSelector((state) => state.posts); 
   const [selectedFile, setSelectedFile] = useState(null);
   const[fileName,setFileName]= useState("");
     
@@ -24,18 +23,7 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
   form.resetFields();
     form.resetFields();
   };
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const file = e.target.files[0];
-      // Update the form's internal state with the file object.
-      debugger
-      console.log(file)
-      setSelectedFile(file);
-      form.setFieldsValue({ file: file.name });
-      // Update the local state with the file's name for display purposes.
-      setFileName(file.name);
-    }
-  };
+
   return (
     <div>
       <div className="profile-head">
@@ -115,7 +103,6 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
               form.setFieldsValue({ file: undefined });
             }}
             accept="image/*"
-            showUploadList={true}
             style={{ display: selectedFile ? 'block' : 'none' }}
             beforeUpload={() => false} // Prevent auto upload
           />

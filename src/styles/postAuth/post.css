@@ -6,19 +6,6 @@
 .post-header h2{
     margin: 0;
 }
-table{
-    margin:  0px 100px 0px;
-   width:calc(100% - 200px) !important;
-    border: 2px solid #eaebf0;
-}
-table th,table td{
-    font-weight: 400;
-    color: #a1a5b7;
-    text-align: left;
-    padding: 21px;
-    border-bottom: 2px solid #eaebf0 !important;
-
-}
 .ant-table-body::-webkit-scrollbar {
   width: 0 !important;
   background: transparent !important;
@@ -27,21 +14,8 @@ table th,table td{
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE 10+ */
 }
-table th{
-    border: none !important;
-}
-table td{
-    border-top: none !important;
-}
-table{
-    border-top: none;
-}
-table thead th{
-    border-top:2px solid #eaebf0 !important ;
-}
-.ant-table-wrapper .ant-table-thead > tr > th:first-child {
-    border-top-left-radius: 8px;
-}
+
+
 .input-search-post{
     background-color: rgba(249, 249, 249, 1);
     border: none;
@@ -54,27 +28,40 @@ table thead th{
 table .ant-btn-variant-solid {
     min-width: 0px;
 }
+.ant-table-wrapper .ant-table {
+    border: 1px solid #eaebf0 !important;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+.ant-table-thead > tr > th,
+.ant-table-tbody > tr > td {
+    background: #fff !important;
+   
+}
+.table-container{
+        margin: 35px 100px 0px;
+}
 .ant-table-cell{
     background-color: rgb(255 255 255) !important;
 }
-.ant-table-wrapper .ant-table-thead > tr > th::before {
-  display: none !important;
-}
- .ant-pagination{
- margin: 10px 100px 0px 0px!important;
-}
+
 .ant-table-cell .ant-typography{
     color: rgba(161, 165, 183, 1);
     margin: 0px;
+}
+.ant-table-cell{
+    color: rgba(161, 165, 183, 1);
+
+}
+.ant-table-cell::before{
+    display: none;
 }
 .ant-table-tbody .ant-table.cell{
     color: rgba(161, 165, 183, 1);
 }
 .ismobile-dashboard{
     padding: 20px;
-}
-.ant-table-header{
-    margin-top: 50px;
 }
 @media(min-width:310px) and (max-width:600px){
     table{
@@ -83,6 +70,9 @@ table .ant-btn-variant-solid {
     }
     .post-header{
         margin: 40px 40px 10px 40px;
+}
+.table-container{
+        margin: 35px 30px 0px;
 }
 }
 @media(min-width:600px) and (max-width:1000px){

@@ -9,7 +9,6 @@ import {
   Avatar,
   Spin,
   Skeleton,
-  Row,
   Affix,
 } from "antd";
 import dayjs from "dayjs";
@@ -57,8 +56,6 @@ const Dashboard = () => {
   const [isEdit,setIsEdit] =useState(false);
   const [forEditPostId,setForEditPostId] = useState(0);
   const [forEditommentId,setForommentPostId] = useState(0);
-  
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 500);
   console.log("posts:", posts[0]?.comments);
   dayjs.extend(relativeTime);
   useEffect(() => {
@@ -71,8 +68,6 @@ const Dashboard = () => {
   const [size] = useState(7);
   const [search, setSearch] = useState("");
   const [commentInput, setCommentInput] = useState("");
-  const params = { page, size, search };
-  const publishedParems = { page, size, search, is_publish: true };
   const [fetchedFirstPost, setFetchedFirstPost] = useState(false);
   const [activePostId, setActivePostId] = useState(null);
   useEffect(() => {
@@ -113,9 +108,9 @@ const Dashboard = () => {
       }
       }
       dispatch(fetchPostByIdRequestForcontent(posts[firstpublishedId].id));
-      setFetchedFirstPost(true); //  prevent re-dispatching again
+       //  prevent re-dispatching again
     }
-  }, [dispatch, posts, fetchedFirstPost]);
+  }, [dispatch, posts, ]);
 
   const fetchMoreData = () => {
     if (!loading && posts?.length < total) {
@@ -393,7 +388,7 @@ setForommentPostId(commentId);
                               )} */}
                               <Avatar src={item?.author?.img_url} />
                               <Flex vertical>
-                                <p>
+                                <p className="commenter-name-with-time">
                                   <strong>
                                     {item.author?.first_name +
                                       " " +

@@ -155,3 +155,6 @@
 .comment-input{
     max-width: 600px;
 }
+.ant-dropdown-menu li:nth-child(2) {
+  background-color: #f8fafb;
+}

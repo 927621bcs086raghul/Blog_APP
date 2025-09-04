@@ -10,7 +10,6 @@ import {
   Input,
   Upload,
   Dropdown,
-  PageHeader,
 } from "antd";
 import "../../styles/dashboard/Header.css";
 import profile from "../../assets/profile.webp";
@@ -25,8 +24,8 @@ import {
   getProfileDetails,
 } from "../../redux/auth/slice";
 import { Layout, Menu } from "antd";
-import { CloseOutlined, UserOutlined } from "@ant-design/icons";
-const { Header: AntHeader, Content } = Layout;
+import { CloseOutlined } from "@ant-design/icons";
+const { Header: AntHeader } = Layout;
 
 const Header = () => {
   const dispatch = useDispatch();
@@ -44,8 +43,7 @@ const Header = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
   const [selectedFile, setSelectedFile] = useState(null);
-  const [fileName, setFileName] = useState("");
-
+  const [fileName, setFileName] = useState(profileimage);
   const [headerMenu, setHeaderMenu] = useState(
     location.pathname.includes("posts") ? "posts" : "dashboard"
   );
@@ -119,18 +117,7 @@ const Header = () => {
       ),
     },
   ];
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const file = e.target.files[0];
-      // Update the form's internal state with the file object.
-      debugger;
-      console.log(file);
-      setSelectedFile(file);
-      form.setFieldsValue({ file: file.name });
-      // Update the local state with the file's name for display purposes.
-      setFileName(file.name);
-    }
-  };
+
   console.log("user", user);
   console.log("userimage", user?.img_url);
 
@@ -189,29 +176,70 @@ const Header = () => {
               <Input className="input-field" />
             </Form.Item>
 
-            <Form.Item
-              className="file-view-post"
-              label="Choose image"
-              name="file"
-              rules={[{ required: true, message: "Please upload a file!" }]}
-            >
-              <Input
-                readOnly
-                value={fileName}
-                addonAfter={
-                  <label htmlFor="file-upload" className="upload-label">
-                    Choose Image
-                    <input
-                      id="file-upload"
-                      type="file"
-                      hidden
-                      accept="image/*"
-                      onChange={handleFileChange}
-                    />
-                  </label>
-                }
-              />
-            </Form.Item>
+                    <Form.Item
+                      className="file-view-post"
+                      label="Choose image"
+                      name="file"
+                      rules={[{ required: true, message: "Please upload a file!" }]}
+                    >
+                      {/* Input with upload button */}
+                      <Input
+                        readOnly
+                        value={fileName}
+                              onClick={() => {
+        if (user?.img_url) {
+          window.open(user?.img_url, "_blank"); // open link in new tab
+        }
+      }}
+                        addonAfter={
+                          <Upload
+                            showUploadList={false}
+                            beforeUpload={file => {
+                              setSelectedFile(file);
+                              setFileName(file.name);
+                              form.setFieldsValue({ file: file });
+                              return false; // Prevent auto upload
+                            }}
+                            accept="image/*"
+                          >
+                            <span className="upload-label" style={{ cursor: "pointer" }}>
+                              Choose Image
+                            </span>
+                          </Upload>
+                        }
+                      />
+                      {/* Show upload list below input if a file is selected */}
+                      <Upload
+                        fileList={
+                          selectedFile
+                            ? [
+                                {
+                                  uid: '-1',
+                                  name: fileName,
+                                  status: 'done',
+                                  url: URL.createObjectURL(selectedFile),
+                                },
+                              ]
+                            : []
+                        }
+                        showUploadList={{
+                          showPreviewIcon: true,
+                          showRemoveIcon: true,
+                          showDownloadIcon: false,
+                        }}
+                        onPreview={file => {
+                          window.open(file.url || '', '_blank');
+                        }}
+                        onRemove={() => {
+                          setSelectedFile(null);
+                          setFileName('');
+                          form.setFieldsValue({ file: undefined });
+                        }}
+                        accept="image/*"
+                        style={{ display: selectedFile ? 'block' : 'none' }}
+                        beforeUpload={() => false} // Prevent auto upload
+                      />
+                    </Form.Item>
             <div className="form-buttons">
               <Button
                 type="default"

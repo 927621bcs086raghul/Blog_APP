@@ -5,7 +5,7 @@
   overflow: auto;
   min-width: 363px !important;
   height: calc(100vh - 164px);
-  position: sticky;
+  position: relative;
   max-width: none !important;
   flex-basis: inherit !important;
   background-color: #fff;
@@ -79,6 +79,9 @@ margin: 0;
 .comment-icon{
   margin: 0 0 10px 10px;
 }
+.commenter-name-with-time{
+  margin-top: 5px;
+}
 @media(min-width:500px) and (max-width:1000px){
   .ant-layout-sider.sider-dashboard{
     min-width: 300px !important ;
@@ -97,6 +100,11 @@ margin: 0;
   .ant-menu-horizontal  .ant-menu-item{
     padding-inline:0px ;
   }
+  .sider-dashboard {
+  position: relative;
+  overflow-y: auto;
+  height: 400px;
+}
   .ant-layout{
     display: flex;
     flex-wrap: wrap;
@@ -105,6 +113,7 @@ margin: 0;
             margin: auto;
         margin-top: 20px;
          min-width: 310px !important;
+         height: 400px;
   }
   .content-post-dashboard{
            margin: 10px;
