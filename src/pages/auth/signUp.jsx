@@ -96,7 +96,7 @@ const SignUp = () => {
                        className='login-navigate' 
                        onClick={() => navigate("/signin")}
                        >
-              Sign in</span></p>
+             {" Sign in"}</span></p>
         </Form>
       </div>
       <div className='image-class'>

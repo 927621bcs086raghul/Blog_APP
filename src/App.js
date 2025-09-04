@@ -19,8 +19,6 @@ const PrivateRoute = ({ component }) => {
 };
 
 function AppRoutes() {
-  const location = useLocation();
-  const background = location.state?.background;
 
   return (
     <>
