@@ -15,7 +15,6 @@ import {
   registerSuccess,
   registerRequest,
   logoutRequest,
-  logoutFailure,
   profileUpdateRequest,
   profileUpdateFailure,
   profileUpdateSuccess,
@@ -48,7 +47,6 @@ function* handleRegister(action) {
 }
 
 function* handleLogin(action) {
-  console.log(action)
   try {
     const response = yield call(loginUser, action.payload);
 
@@ -90,7 +88,6 @@ function* getProfile(action) {
   try {
     const token = localStorage.getItem("token");
     const response = yield call(currentProfile, token);
-    console.log({ response });
     yield put(getProfileDetailsSuccess(response.data.data));
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to fetch posts";
@@ -104,8 +101,6 @@ function* handleProfile(action) {
     const token = localStorage.getItem("token");
     const response = yield call(profileUpdate, token, action.payload);
     yield put(profileUpdateSuccess(response.data));
-    const updatedUser = response.data;
-    // localStorage.setItem("user", JSON.stringify(updatedUser));
     message.success("Profile updated successfully");
   } catch (error) {
     const errorMsg =

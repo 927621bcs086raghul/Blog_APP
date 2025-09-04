@@ -34,12 +34,9 @@ const Header = () => {
   const { error, loading, userProfile, user } = useSelector(
     (state) => state.auth
   );
-  console.log("userprofile", userProfile);
-  // const user = JSON.parse(localStorage.getItem("user")) || {};
-  console.log(user);
+
   const profileimage =
     user?.img_url || user?.data?.img_url || userProfile?.img_url;
-  console.log(profileimage);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
   const [selectedFile, setSelectedFile] = useState(null);
@@ -74,6 +71,7 @@ const Header = () => {
   };
 
   const handleProfileUpdate = () => {
+    setFileName(user?.img_url)
     setIsModalOpen(true);
   };
 
@@ -118,8 +116,6 @@ const Header = () => {
     },
   ];
 
-  console.log("user", user);
-  console.log("userimage", user?.img_url);
 
   return (
     <Layout>

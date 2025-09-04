@@ -6,8 +6,8 @@ import SignIn from './pages/auth/signIn';
 import SignUp from './pages/auth/signUp';
 import Dashboard from './pages/dashboard';
 import Post from './pages/PostAuth/Post';
-import ProfileUpdate from './pages/auth/ProfileUpdate';
 import ViewPost from './pages/PostAuth/ViewPost';
+import './styles/postAuth/profileUpdate.css'
 const PublicRoute = ({ component }) => {
   const token = localStorage.getItem("token");
   return !token ? component : <Navigate to="/dashboard" />;
@@ -33,11 +33,6 @@ function AppRoutes() {
         <Route path="/post/:id" element={<ViewPost />} />
         
       </Routes>
-      {background && (
-        <Routes>
-          <Route path="/profile" element={<PrivateRoute component={<ProfileUpdate />} />} />
-        </Routes>
-      )}
     </>
   );
 }

@@ -63,6 +63,12 @@ table .ant-btn-variant-solid {
 .ismobile-dashboard{
     padding: 20px;
 }
+.ant-popover .ant-btn{
+        min-width: 34px;
+}
+.ant-popover .ant-btn span{
+color: inherit;
+}
 @media(min-width:310px) and (max-width:600px){
     table{
         margin:10px  auto ;

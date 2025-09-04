@@ -14,7 +14,6 @@ import {
 import {getProfileDetails} from '../auth/slice'
 import {
   fetchPostsRequest,
-  fetchPostsSuccess,
   fetchPostsSuccessForTable,
   fetchPostsFailure,
   fetchPostsRequestForDashboard,
@@ -23,7 +22,6 @@ import {
   togglePublishFailure,
   togglePublishSuccess,
   toggleUnpublishFailure,
-  toggleUnpublishRequest,
   toggleUnpublishSuccess,
   deletePostRequest,
   createPostFailure,
@@ -39,9 +37,7 @@ import {
   togglePublishByIdRequest,
   togglePublishByIdSuccess,
   toggleUnpublishByIdFailure,
-  toggleUnpublishByIdRequest,
   toggleUnpublishByIdSuccess,
-  fetchPostByIdFailureForcontent,
   fetchPostByIdSuccessForcontent,
   fetchPostByIdRequestForcontent,
   addCommentFialure,
@@ -103,7 +99,6 @@ function* handleFetchPostsForDashBoard(action) {
 
 function* handleDeletePost(action) {
   const { postId, meta } = action.payload;
-  console.log({ meta });
   try {
     yield call(deletePost, postId);
     yield put(fetchPostsRequest(meta));
@@ -144,9 +139,7 @@ function* handleTogglePublish(action) {
 }
 function* handleToggleByIdPublish(action) {
   const { postId, isPublished } = action.payload;
-  console.log(isPublished);
   const token = localStorage.getItem("token");
-  // const user = JSON.parse(localStorage.getItem("user"));
   if (!isPublished) {
     try {
       const response = yield call(
@@ -194,7 +187,6 @@ function* handlePostById(action) {
 function* handleFetchPostForContent(action) {
   const token = localStorage.getItem("token");
   const postId = action.payload;
-  console.log("postId", postId);
 
   try {
     const response = yield call(getPostById, token, postId);
@@ -232,8 +224,6 @@ function* handlePostUpdate(action) {
 function* handleAddComment(action) {
   const token = localStorage.getItem("token");
  
-  console.log("action:",action) 
-  console.log("action.payload",action.payload.postId)
   try {
     const response = yield call(addComment,action.payload.postId,{content:action.payload.content},token);
     yield put(addCommentSuccess(response));
@@ -247,7 +237,6 @@ function* handleAddComment(action) {
 function* handleDeleteComment(action){
   const token = localStorage.getItem("token");
 
-  console.log(action.payload);
   try{
     const response = yield call(deleteComment,action.payload.postId,action.payload.commentId,token);
     yield put(deleteCommentSuccess(response));
@@ -264,7 +253,6 @@ function* handleDeleteComment(action){
 function* handleEditComment(action){
   const token = localStorage.getItem("token");
 
-  console.log(action.payload)
   try{
     const response = yield call(editComment,action.payload.postId,action.payload.commentId,action.payload.value,token);
     yield put(editCommentSuccess(response));

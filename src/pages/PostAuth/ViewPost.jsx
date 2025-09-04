@@ -1,5 +1,4 @@
 import {
-  Avatar,
   Button,
   Flex,
   Typography,
@@ -8,6 +7,7 @@ import {
   Input,
   Skeleton,
   Image,
+  Popconfirm,
   Upload,
 } from "antd";
 import React, { useEffect, useState } from "react";
@@ -24,25 +24,18 @@ import {
 import { useNavigate, useParams } from "react-router-dom";
 
 import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
-import { updatePostById } from "../../redux/PostAuth/utils";
 
 const ViewPost = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const [showButton, setShowButton] = useState(false);
   const { Paragraph } = Typography;
-  const { posts, loading, singlePost, createPosts } = useSelector(
+  const { posts, loading, createPosts } = useSelector(
     (state) => state.posts
   );
   const { user } = useSelector((state) => state.auth);
   const [fileName, setFileName] = useState(posts?.img_url);
-  // // const {user} =useSelector((state)=> state.auth);
-  // const user = localStorage.getItem("user")
-  // ? JSON.parse(localStorage.getItem("user"))
-  // : null;
   const [form] = Form.useForm();
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   useEffect(() => {
     dispatch(fetchPostByIdRequest({ postId: id }));
@@ -52,21 +45,10 @@ const ViewPost = () => {
     navigate("/posts");
   };
   const handleEdit = () => {
+  setFileName(posts?.img_url)
     dispatch(createPostModal());
   };
-  useEffect(() => {
-    console.log("user", user);
-    console.log("posts", posts);
-    console.log("posts author id", posts?.author?.id);
-    console.log("user id", user?.id);
-    if (
-      user?.data?.id &&
-      posts?.author?.id &&
-      user?.data?.id?.toString() === posts.author.id?.toString()
-    ) {
-      setShowButton(true);
-    }
-  }, [user, posts]);
+ 
   const onFinish = (values) => {
     const formData = new FormData();
     formData.append("file", selectedFile);
@@ -77,18 +59,7 @@ const ViewPost = () => {
   };
   const authorId =
     typeof posts.author === "string" ? posts.author : posts.author?.id;
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files.length > 0) {
-      const file = e.target.files[0];
-      // Update the form's internal state with the file object.
-      debugger;
-      console.log(file);
-      setSelectedFile(file);
-      form.setFieldsValue({ file: file.name });
-      // Update the local state with the file's name for display purposes.
-      setFileName(file.name);
-    }
-  };
+ 
   return (
     <div className="view-post">
       <div className="view-post-detail">
@@ -113,9 +84,15 @@ const ViewPost = () => {
             <Flex gap="20px" justify="center" align="center">
               {posts && user && authorId === user?.id && (
                 <>
-                  <Button type="primary" danger onClick={handleDelete}>
+                <Popconfirm
+                    title="Are you sure you want to delete this post?"
+                    okText="Yes"
+                    cancelText="No"
+                    onConfirm={handleDelete} // function to actually delete
+                  >
+                  <Button type="primary" danger >
                     Delete
-                  </Button>
+                  </Button></Popconfirm>
                   <Button type="primary" onClick={handleEdit}>
                     Edit
                   </Button>
@@ -185,14 +162,14 @@ const ViewPost = () => {
             readOnly
             value={fileName}
                   onClick={() => {
-        if (posts?.img_url) {
+        if (fileName) {
           window.open(fileName, "_blank"); // open link in new tab
         }
       }}
             addonAfter={
               <Upload
                 showUploadList={false}
-                beforeUpload={file => {
+                beforeUpload={(file) => {
                   setSelectedFile(file);
                   setFileName(file.name);
                   form.setFieldsValue({ file: file });

@@ -1,4 +1,3 @@
-import { ApiProvider } from "@reduxjs/toolkit/query/react";
 import { API } from "../../config/axiosConfig";
 
 
@@ -75,10 +74,6 @@ export const updatePostById = (postId,token,formData) =>{
 
 export const addComment = (postId,data,token)=>{
 
-  console.log("postId",postId);
-  console.log("data",data)
-  console.log("token",token)
-  
   return API.post(`posts/${postId}/comments`,
     data,{
       headers:{
@@ -90,7 +85,6 @@ export const addComment = (postId,data,token)=>{
 
 export const deleteComment = (postId,commentId,token) => {
 
-  console.log(commentId);
   return API.delete(`posts/${postId}/comments/${commentId}`
     ,
     {headers:{
@@ -101,7 +95,6 @@ export const deleteComment = (postId,commentId,token) => {
 
 export const editComment = (postId,commentId,value,token) => {
 
-  console.log(value);
   return API.put(`posts/${postId}/comments/${commentId}`,{
     content:value
   }

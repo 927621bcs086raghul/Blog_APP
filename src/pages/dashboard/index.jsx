@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+/* eslint-disable react-hooks/exhaustive-deps */
 import Header from "../../components/dashboard/Header";
 import "../../styles/dashboard/index.css";
 import {
@@ -17,14 +17,12 @@ import {
   SearchOutlined,
   DeleteOutlined,
   EditOutlined,
-  ConsoleSqlOutlined,
 } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
-import react, { useState, useEffect } from "react";
+import  { useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import {
-  fetchPostsRequest,
   fetchPostsRequestForDashboard,
   fetchPostByIdRequestForcontent,
   addCommentRequest,
@@ -34,13 +32,10 @@ import {
 } from "../../redux/PostAuth/slice";
 const { Header: AntHeader, Sider, Content } = Layout;
 const Dashboard = () => {
-  const location = useLocation();
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const {
     posts,
     loading,
-    meta,
     total,
     singlePost,
     comment,
@@ -49,27 +44,24 @@ const Dashboard = () => {
     commentLoading,
   } = useSelector((state) => state.posts);
   const { user } = useSelector((state) => state.auth);
-  const [hasMore, setHasMore] = useState(true);
   const [comments, setComments] = useState([]);
   const [addcomment, SetAddcomment] = useState(false);
-  const [editValue,setEditValue] = useState("");
   const [isEdit,setIsEdit] =useState(false);
   const [forEditPostId,setForEditPostId] = useState(0);
-  const [forEditommentId,setForommentPostId] = useState(0);
-  console.log("posts:", posts[0]?.comments);
-  dayjs.extend(relativeTime);
-  useEffect(() => {
-    setComments(
-      singlePost?.data?.comments ||
-        (posts[0]?.comments?.length > 0 ? posts[0].comments : [])
-    );
-  }, [singlePost]);
+  const [forEditommentId,setForommentPostId] = useState(0); 
   const [page, setPage] = useState(1);
   const [size] = useState(7);
   const [search, setSearch] = useState("");
   const [commentInput, setCommentInput] = useState("");
   const [fetchedFirstPost, setFetchedFirstPost] = useState(false);
   const [activePostId, setActivePostId] = useState(null);
+   dayjs.extend(relativeTime);
+  useEffect(() => {
+    setComments(
+      singlePost?.data?.comments ||
+        (posts[0]?.comments?.length > 0 ? posts[0].comments : [])
+    );
+  }, [singlePost]);
   useEffect(() => {
     setPage(1);
     dispatch(resetPosts());
@@ -108,20 +100,16 @@ const Dashboard = () => {
       }
       }
       dispatch(fetchPostByIdRequestForcontent(posts[firstpublishedId].id));
-       //  prevent re-dispatching again
+      setFetchedFirstPost(true)
     }
-  }, [dispatch, posts, ]);
+  }, [dispatch, posts, fetchedFirstPost]);
 
   const fetchMoreData = () => {
     if (!loading && posts?.length < total) {
       setPage((prev) => prev + 1);
     }
   };
-  const handleSearch = (value) => {
-    setPage(1);
-    setSearch(value);
-    // reset to first page
-  };
+
   const handleFetchPost = (id) => {
     dispatch(fetchPostByIdRequestForcontent(id));
     setComments(singlePost?.data?.comments);
@@ -144,6 +132,7 @@ const Dashboard = () => {
     }
     else{
     const value = e.target.value.trim();
+    
       dispatch(editCommentRequest({ postId:forEditPostId, commentId:forEditommentId ,value }));
    if (!commentStatus) {
     const updatedComments = comments.map(item =>
@@ -155,9 +144,11 @@ const Dashboard = () => {
     }
   
     }
+    setIsEdit(false);
     setCommentInput("")
     }
   };
+  
   useEffect(() => {
     if (comment?.data && addcomment && !commentStatus) {
       const newComments = Array.isArray(comment.data)
@@ -169,31 +160,22 @@ const Dashboard = () => {
     }
   }, [comment]);
 
-  console.log("raghul", posts);
   const handleDeleteComment = (postId, commentId) => {
-    console.log("commentpostid", postId);
-    console.log("commentid", commentId);
-    console.log("singlepost", singlePost);
-
-    console.log("singlepost", singlePost?.data?.author?.id);
     dispatch(deleteCommentRequest({ postId, commentId }));
     if (!commentStatus) {
       setComments((prev) => {
         const updated = prev.filter((c) => c.id !== commentId);
-        console.log("Updated inside setComments:", updated); //  shows new array
         return updated;
       });
     }
 
 
 
-    console.log(comments);
 
   };
   const handleEditComment = (postId, commentId) =>{
     setIsEdit(true)
     setCommentInput(comments.find(c => c.id === commentId)?.content)
-setEditValue(comments.find(c => c.id === commentId)?.content);
 setForEditPostId(postId);
 setForommentPostId(commentId);
   }
@@ -210,7 +192,7 @@ setForommentPostId(commentId);
           <Sider id="scrollableDiv" className="sider-dashboard">
             <Affix target={() => document.getElementById("scrollableDiv")}>
               <div className="sider-head-fixed">
-                <Flex justify="space-between" align="center">
+                <Flex justify="space-between" align="center" >
                   <h3>Published Blogs</h3>
                   <Input
                     placeholder="Search "
@@ -312,25 +294,19 @@ setForommentPostId(commentId);
                       className="avatar-of-blogs"
                       src={
                         singlePost?.data?.author?.img_url
-                          ? singlePost.data.author?.img_url
-                          : posts[0]?.author?.img_url
-                          ? posts[0].author?.img_url
-                          : ""
+                      
                       }
                     />
                     <Flex vertical>
                       <h4>
-                        {singlePost?.data?.author
-                          ? `${singlePost.data.author.first_name ?? ""} ${
-                              singlePost.data.author.last_name ?? ""
-                            }`
-                          : `${posts[0]?.author?.first_name ?? ""} ${
-                              posts[0]?.author?.last_name ?? ""
+                         {`${singlePost.data?.author?.first_name ?? ""} ${
+                              singlePost.data?.author?.last_name ?? ""
                             }`}
+                          
                       </h4>
                       <p>
                         {new Date(
-                          singlePost?.data?.updatedAt || posts[0]?.updatedAt
+                          singlePost?.data?.updatedAt 
                         ).toLocaleDateString("en-GB", {
                           day: "2-digit",
                           month: "short",
@@ -343,16 +319,13 @@ setForommentPostId(commentId);
                   <img
                     src={
                       singlePost?.data?.img_url
-                        ? singlePost.data?.img_url
-                        : posts[0]?.img_url
-                        ? posts[0]?.img_url
-                        : ""
+                        
                     }
                     alt="post img"
                     className="post-image"
                   />
-                  <h3>{singlePost?.data?.title || posts[0]?.title}</h3>
-                  <p>{singlePost?.data?.content || posts[0]?.content}</p>
+                  <h3>{singlePost?.data?.title}</h3>
+                  <p>{singlePost?.data?.content }</p>
 
                   <h3 className="comment">Comments...</h3>
                   <Input
@@ -402,23 +375,31 @@ setForommentPostId(commentId);
                                     user?.id === item?.author?.id) && (
                                     <Flex>
                                     <>
-                                      <DeleteOutlined
-                                        onClick={() =>
+                                    <div onClick={() =>
+                                    
                                           handleDeleteComment(
                                             singlePost?.data?.id,
                                             item?.id
                                           )
-                                        }
-                                      /><p>delete</p>
-                                      <EditOutlined
-                                      className="comment-icon"
-                                        onClick={()=>
+                                        } >
+<Flex>
+                                    
+                                      <DeleteOutlined
+                                        
+                                      /><p>delete</p></Flex>
+                                      </div>
+                                      <div onClick={()=>
                                            handleEditComment(
                                             singlePost?.data?.id,
                                             item?.id
                                           )
-                                        }
-                                      /><p>edit</p>
+                                        }>
+                                        <Flex>
+                                      <EditOutlined
+                                      className="comment-icon"
+                                        
+                                      /><p>edit</p></Flex>
+                                      </div>
                                     </>
                                     </Flex>
                                   )}

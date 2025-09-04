@@ -37,7 +37,6 @@ const postsSlice = createSlice({
       } else {
         state.posts = [...state.posts, ...posts]; // append
       }
-      console.log(posts[0].id);
       state.defaultPostId = posts[0].id;
       state.meta = meta;
       state.total = meta.total;
@@ -49,8 +48,7 @@ const postsSlice = createSlice({
       state.posts = action.payload.posts;
       state.meta = action.payload.meta;
    
-      {console.log(state.meta)}
-      {console.log(state.posts)}
+    
     },
     fetchPostsSuccessForTable: (state, action) => {
       state.loading = false;
@@ -155,16 +153,6 @@ const postsSlice = createSlice({
       state.loading = false;
       state.error = state.payload;
     },
-    toggleUnpublishByIdRequest: (state, action) => {
-      state.loading = true;
-    },
-    toggleUnpublishByIdSuccess: (state, action) => {
-      state.loading = false;
-    },
-    toggleUnpublishByIdFailure: (state, action) => {
-      state.loading = false;
-      state.error = state.payload;
-    },
     fetchPostByIdRequestForcontent: (state, action) => {
       state.loading = true;
       state.defaultpost=true;
@@ -184,10 +172,7 @@ const postsSlice = createSlice({
     addCommentSuccess: (state, action) => {
       state.commentLoading=false;
       state.commentStatus=false;
-      console.log("commet",action.payload)
-      console.log(action.payload.data)
       state.comment = action.payload.data;
-      console.log(state.comment)
     },
     addCommentFialure: (state, action) => {
       state.commentLoading=false;

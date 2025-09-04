@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../components/dashboard/Header";
-import { Button, Flex, Input, Modal, Spin, Table, Typography } from "antd";
+import { Button, Flex, Input, Modal, Table, Typography,Popconfirm } from "antd";
 import "../../styles/postAuth/post.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -21,11 +21,9 @@ const Post = () => {
   const { posts, loading, meta ,createPosts} = useSelector((state) => state.posts);
   const { user } = useSelector((state) => state.auth);
 
-  console.log(user);
   const [page, setPage] = useState(1);
   const [size, setSize] = useState(10); // default page size
   const [search, setSearch] = useState("");
-  // const user = JSON.parse(localStorage.getItem("user"));
   const author_id = user?.id || 0;
   const params = { page, size, search };
 
@@ -38,7 +36,6 @@ const Post = () => {
   const handleCreate = () => {
     dispatch(createPostModal());
   };
-  var renderCount = 0;
   const columns = (dispatch, params) => [
     {
       title: "Post Name",
@@ -69,7 +66,6 @@ const Post = () => {
       title: "Actions",
       key: "actions",
       render: (_, post) => {
-        renderCount++;
         if (!post || !post.author) return null;
         if (post.author.id !== author_id) return null;
 
@@ -88,15 +84,19 @@ const Post = () => {
             >
               {post.is_published ? "UnPublish" : "Publish"}
             </Button>
-
+            <Popconfirm
+      title="Are you sure you want to delete this post?"
+      okText="Yes"
+      cancelText="No"
+      onConfirm={() => dispatch(deletePostRequest({ postId: post.id }))} // function to actually delete
+    >
             <Button
               type="primary"
               danger
               style={{ marginLeft: 8 }}
-              onClick={() => dispatch(deletePostRequest({ postId: post.id }))}
             >
               Delete
-            </Button>
+            </Button></Popconfirm>
           </>
         );
       },
