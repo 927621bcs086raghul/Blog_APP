@@ -20,6 +20,10 @@
   background: #fff;
   padding-top:20px;
 }
+.sider-head-fixed .ant-flex h3{
+  font-size: 18px;
+    color: rgba(63, 66, 84, 1);
+}
 .layout-dashboard{
   background-color: #fff !important;
 }
@@ -42,10 +46,10 @@ h3{
   margin: 0px;
 }
 .avatar-of-blogs{
-      width: 60px;
-    height: 60px;
-    margin: 5px;
-    border-radius: 9px;
+width: 120px;
+height: 80px;
+border-radius: 6px;
+border: none;
     cursor: pointer;
     background-color: #814747;
 }
@@ -69,6 +73,9 @@ margin: 0;
 .post-list-items{
  cursor: pointer;
 }
+.post-list-items p{
+  display: flex;
+}
 .post-list-items.active-post {
   background-color: #f0f2f5; /* The same color to make it "stick" */
 }
@@ -81,6 +88,10 @@ margin: 0;
 }
 .commenter-name-with-time{
   margin-top: 5px;
+}
+.ant-spin-container .ant-flex .ant-flex .ant-avatar{
+   width: 60px;
+   height: 60px;
 }
 @media(min-width:500px) and (max-width:1000px){
   .ant-layout-sider.sider-dashboard{

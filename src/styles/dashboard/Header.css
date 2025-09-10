@@ -25,9 +25,10 @@
 
 .ant-flex .ant-btn-variant-solid,
 .page-navigater .ant-btn {
-    min-width: 50px;
+    min-width: 72px;
     font-weight: 500;
     border-radius: 6px;
+        height: 38px;
 }
 
 /* Active button */
@@ -82,6 +83,7 @@
 }
 .ant-dropdown-menu-title-content span,.ant-menu-title-content{
     color:#858585;
+    padding-left: 10px;
 
 }
 .navigat{
@@ -89,7 +91,7 @@
 }
 
 .ant-menu-title-content{
-    padding: 5px 15px;
+    padding: 10px 20px;
     background: none;
 }
 .ant-menu-item-selected .ant-menu-title-content {

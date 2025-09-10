@@ -30,7 +30,6 @@ const SignIn = () => {
         <Form
           form={form}
           name="signin"
-          initialValues={{ remember: true }}
           onFinish={onFinish}
           
           
@@ -54,13 +53,13 @@ const SignIn = () => {
           </Form.Item>
 
           <Flex justify="space-between" align="center">
-            <Checkbox>Remember me</Checkbox>
+            <Checkbox><p>save password</p></Checkbox>
             <p><span>Forgot Password</span></p>
           </Flex>
 
           <Form.Item>
             <Button type="primary" htmlType="submit" loading={loading}>
-              {" Sing in"}
+              {"Sign in"}
             </Button>
           </Form.Item>
 

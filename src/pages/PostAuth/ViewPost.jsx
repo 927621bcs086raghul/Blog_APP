@@ -21,16 +21,17 @@ import {
   createPostModal,
   createPostModalCancel,
 } from "../../redux/PostAuth/slice";
+import { getProfileDetails } from "../../redux/auth/slice";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { CloseOutlined, LeftOutlined } from "@ant-design/icons";
+import { CloseOutlined } from "@ant-design/icons";
 
 const ViewPost = () => {
   const { id } = useParams();
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { Paragraph } = Typography;
-  const { posts, loading, createPosts } = useSelector(
+  const { posts, loading, createPosts, error } = useSelector(
     (state) => state.posts
   );
   const { user } = useSelector((state) => state.auth);
@@ -38,17 +39,25 @@ const ViewPost = () => {
   const [form] = Form.useForm();
   const [selectedFile, setSelectedFile] = useState(null);
   useEffect(() => {
+    dispatch(getProfileDetails());
     dispatch(fetchPostByIdRequest({ postId: id }));
   }, [dispatch, id]);
+
+  useEffect(() => {
+    if (error && error.status === 404) {
+      navigate("/posts");
+    }
+  }, [error, navigate]);
+
   const handleDelete = () => {
     dispatch(deletePostRequest({ postId: posts.id }));
     navigate("/posts");
   };
   const handleEdit = () => {
-  setFileName(posts?.img_url)
+    setFileName(posts?.img_url);
     dispatch(createPostModal());
   };
- 
+
   const onFinish = (values) => {
     const formData = new FormData();
     formData.append("file", selectedFile);
@@ -59,7 +68,7 @@ const ViewPost = () => {
   };
   const authorId =
     typeof posts.author === "string" ? posts.author : posts.author?.id;
- 
+
   return (
     <div className="view-post">
       <div className="view-post-detail">
@@ -75,24 +84,24 @@ const ViewPost = () => {
               color="default"
               variant="filled"
               className="back-nav"
-              icon={<LeftOutlined />}
               onClick={() => navigate("/posts")}
             >
-              Back
+              {"< Back"}
             </Button>
 
             <Flex gap="20px" justify="center" align="center">
               {posts && user && authorId === user?.id && (
                 <>
-                <Popconfirm
+                  <Popconfirm
                     title="Are you sure you want to delete this post?"
                     okText="Yes"
                     cancelText="No"
                     onConfirm={handleDelete} // function to actually delete
                   >
-                  <Button type="primary" danger >
-                    Delete
-                  </Button></Popconfirm>
+                    <Button type="primary" danger>
+                      Delete
+                    </Button>
+                  </Popconfirm>
                   <Button type="primary" onClick={handleEdit}>
                     Edit
                   </Button>
@@ -150,71 +159,71 @@ const ViewPost = () => {
             >
               <Input className="input-field" />
             </Form.Item>
-            
+
             <Form.Item
-          className="file-view-post"
-          label="Choose image"
-          name="file"
-          rules={[{ required: true, message: "Please upload a file!" }]}
-        >
-          {/* Input with upload button */}
-          <Input
-            readOnly
-            value={fileName}
-                  onClick={() => {
-        if (fileName) {
-          window.open(fileName, "_blank"); // open link in new tab
-        }
-      }}
-            addonAfter={
+              className="file-view-post"
+              label="Choose image"
+              name="file"
+              rules={[{ required: true, message: "Please upload a file!" }]}
+            >
+              {/* Input with upload button */}
+              <Input
+                readOnly
+                value={fileName}
+                onClick={() => {
+                  if (fileName) {
+                    window.open(fileName, "_blank"); // open link in new tab
+                  }
+                }}
+                addonAfter={
+                  <Upload
+                    showUploadList={false}
+                    beforeUpload={(file) => {
+                      setSelectedFile(file);
+                      setFileName(file.name);
+                      form.setFieldsValue({ file: file });
+                      return false; // Prevent auto upload
+                    }}
+                    accept="image/*"
+                  >
+                    <span className="upload-label" style={{ cursor: "pointer" }}>
+                      Choose Image
+                    </span>
+                  </Upload>
+                }
+              />
+              {/* Show upload list below input if a file is selected */}
               <Upload
-                showUploadList={false}
-                beforeUpload={(file) => {
-                  setSelectedFile(file);
-                  setFileName(file.name);
-                  form.setFieldsValue({ file: file });
-                  return false; // Prevent auto upload
+                fileList={
+                  selectedFile
+                    ? [
+                        {
+                          uid: "-1",
+                          name: fileName,
+                          status: "done",
+                          url: URL.createObjectURL(selectedFile),
+                        },
+                      ]
+                    : []
+                }
+                showUploadList={{
+                  showPreviewIcon: true,
+                  showRemoveIcon: true,
+                  showDownloadIcon: false,
+                }}
+                onPreview={(file) => {
+                  window.open(file.url || "", "_blank");
+                }}
+                onRemove={() => {
+                  setSelectedFile(null);
+                  setFileName("");
+                  form.setFieldsValue({ file: undefined });
                 }}
                 accept="image/*"
-              >
-                <span className="upload-label" style={{ cursor: "pointer" }}>
-                  Choose Image
-                </span>
-              </Upload>
-            }
-          />
-          {/* Show upload list below input if a file is selected */}
-          <Upload
-            fileList={
-              selectedFile
-                ? [
-                    {
-                      uid: '-1',
-                      name: fileName,
-                      status: 'done',
-                      url: URL.createObjectURL(selectedFile),
-                    },
-                  ]
-                : []
-            }
-            showUploadList={{
-              showPreviewIcon: true,
-              showRemoveIcon: true,
-              showDownloadIcon: false,
-            }}
-            onPreview={file => {
-              window.open(file.url || '', '_blank');
-            }}
-            onRemove={() => {
-              setSelectedFile(null);
-              setFileName('');
-              form.setFieldsValue({ file: undefined });
-            }}
-            accept="image/*"
-            style={{ display: selectedFile ? 'block' : 'none' }}
-            beforeUpload={() => false} // Prevent auto upload
-          />
-        </Form.Item>
+                style={{ display: selectedFile ? "block" : "none" }}
+                beforeUpload={() => false} // Prevent auto upload
+              />
+            </Form.Item>
 
             <Form.Item
               label="Content"

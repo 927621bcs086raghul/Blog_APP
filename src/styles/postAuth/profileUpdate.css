@@ -46,6 +46,10 @@
 }
 
 
+.ant-form-item .ant-form-item-label >label{
+  font-size: 18px;
+}
+
 
 /* Buttons container */
 .form-buttons {

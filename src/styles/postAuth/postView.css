@@ -31,7 +31,7 @@
 .upload-label {
   /* Styles the label to look like a button */
   display: inline-block;
-  padding: 8px 15px;
+  padding: 3px 15px;
   background-color: #1890ff; /* Ant Design primary blue */
   color: white;
   border-radius: 4px;

@@ -85,7 +85,15 @@ const postsSlice = createSlice({
       state.loading = false;
       state.error = state.payload;
     },
-    deletePostRequest: (state, action) => {},
+    deletePostRequest: (state) => {
+  state.loading = true;
+},
+deletePostSuccess: (state) => {
+  state.loading = false;
+},
+deletePostFailure: (state) => {
+  state.loading = false;
+},
     createPostRequest: (state, action) => {
       state.createPosts =true;
       state.loading = true;
@@ -222,6 +230,8 @@ export const {
   toggleUnpublishRequest,
   toggleUnpublishSuccess,
   deletePostRequest,
+  deletePostFailure,
+  deletePostSuccess,
   createPostFailure,
   createPostRequest,
   createPostSuccess,

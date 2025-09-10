@@ -31,6 +31,15 @@ import {
   resetPosts,
 } from "../../redux/PostAuth/slice";
 const { Header: AntHeader, Sider, Content } = Layout;
+dayjs.extend(relativeTime);
+function useDebounce(value, delay) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const handler = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(handler);
+  }, [value, delay]);
+  return debounced;
+}
 const Dashboard = () => {
   const dispatch = useDispatch();
   const {
@@ -43,7 +52,7 @@ const Dashboard = () => {
     commentStatus,
     commentLoading,
   } = useSelector((state) => state.posts);
-  const { user } = useSelector((state) => state.auth);
+  const  user  = useSelector(({auth}) => auth.user);
   const [comments, setComments] = useState([]);
   const [addcomment, SetAddcomment] = useState(false);
   const [isEdit,setIsEdit] =useState(false);
@@ -55,7 +64,7 @@ const Dashboard = () => {
   const [commentInput, setCommentInput] = useState("");
   const [fetchedFirstPost, setFetchedFirstPost] = useState(false);
   const [activePostId, setActivePostId] = useState(null);
-   dayjs.extend(relativeTime);
+  const debouncedSearch = useDebounce(search, 500); // <-- use debounce
   useEffect(() => {
     setComments(
       singlePost?.data?.comments ||
@@ -69,11 +78,11 @@ const Dashboard = () => {
       fetchPostsRequestForDashboard({
         page: 1,
         size,
-        search,
+        search: debouncedSearch, // <-- use debounced value
         is_published: true,
       })
     );
-  }, [dispatch, size, search]);
+  }, [dispatch, size, debouncedSearch]); // <-- update dependency
 
   useEffect(() => {
     if (page > 1) {
@@ -81,12 +90,12 @@ const Dashboard = () => {
         fetchPostsRequestForDashboard({
           page,
           size,
-          search,
+          search: debouncedSearch, // <-- use debounced value
           is_published: true,
         })
       );
     }
-  }, [dispatch, page]);
+  }, [dispatch, page, debouncedSearch]); // <-- update dependency
   useEffect(() => {
     if (!fetchedFirstPost && posts.length > 0) {
       let firstpublishedId=0;

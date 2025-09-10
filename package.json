@@ -30,7 +30,17 @@
     "extends": [
       "react-app",
       "react-app/jest"
-    ]
+    ],
+    "rules": {
+      "react-hooks/exhaustive-deps":"off",
+      "no-unused-vars":"off"
+    }
+  },
+  "prettier": {
+    "semi": true,
+    "tabWidth": 2,
+    "trailingComma": "all",
+    "printWidth": 100
   },
   "browserslist": {
     "production": [

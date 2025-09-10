@@ -2,10 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   user: null,
-  token: null,
   loading: false,
   error: null,
   userProfile: null,
+  logoutloading:false
 };
 
 const authSlice = createSlice({
@@ -19,7 +19,6 @@ const authSlice = createSlice({
     loginSuccess: (state, action) => {
       state.loading = false;
       state.user = action.payload.user;
-      state.token = action.payload.token;
     },
     loginFailure: (state, action) => {
       state.error = action.payload;
@@ -33,15 +32,16 @@ const authSlice = createSlice({
     },
     logoutRequest: (state) => {
       state.loading = false;
+      state.logoutloading=true;
     },
     logoutSuccess: (state) => {
       state.user = null;
-      state.token = null;
-      state.loading = false;
+
+      state.logoutloading=false;
       state.error = null;
     },
     logoutFailure: (state, action) => {
-      state.loading = false;
+      state.logoutloading=false;
       state.error = action.payload || "Logout failed";
     },
     registerRequest: (state) => {

@@ -6,6 +6,7 @@ export const API = axios.create({
     "Content-Type": "application/json",
   },
 });
+
 API.interceptors.response.use(
   (response) => {
     // If response is successful, just return it

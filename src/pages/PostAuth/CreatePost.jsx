@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React,{useState,useEffect} from "react";
 import {  Form, Input, Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,6 +7,7 @@ import { Upload } from "antd";
 
 const CreatePost = ({ isModalOpen, handleCancel }) => {
   const [form] = Form.useForm();
+
   const dispatch = useDispatch();
   const { loading } = useSelector((state) => state.posts); 
   const [selectedFile, setSelectedFile] = useState(null);
@@ -20,9 +21,14 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
     formData.append("content", values.content);
     dispatch(createPostRequest(formData));
     dispatch(fetchPostsRequest({ page: 1, size: 25, search: "" }));
-  form.resetFields();
-    form.resetFields();
   };
+    useEffect(() => {
+    if (!loading) {
+      form.resetFields();
+      setSelectedFile(null);
+      setFileName("");
+    }
+  }, [loading, form]);
 
   return (
     <div>
@@ -50,7 +56,7 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
         
         <Form.Item
           className="file-view-post"
-          label="Choose image"
+          label="Cover image"
           name="file"
           rules={[{ required: true, message: "Please upload a file!" }]}
         >

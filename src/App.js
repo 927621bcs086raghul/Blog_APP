@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate} from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { store } from './redux/store';
 import SignIn from './pages/auth/signIn';
@@ -28,8 +28,7 @@ function AppRoutes() {
         <Route path="/dashboard" element={<PrivateRoute component={<Dashboard />} />} />
         <Route path="*" element={<Navigate to="/signin" />} />
         <Route path="/posts" element={<PrivateRoute component={<Post/>}/>}/>
-        <Route path="/post/:id" element={<ViewPost />} />
-        
+        <Route path="/posts/:id" element={<PrivateRoute component={<ViewPost />} />}/>
       </Routes>
     </>
   );

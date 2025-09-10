@@ -74,13 +74,14 @@ function* handleLogout(action) {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     yield put(logoutSuccess());
+    action.payload.navigate("/signin");
+
   } catch (error) {
   } finally {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("userProfile");
     message.success("user logout sucessfully");
-    action.payload.navigate("/signin");
   }
 }
 
@@ -90,7 +91,7 @@ function* getProfile(action) {
     const response = yield call(currentProfile, token);
     yield put(getProfileDetailsSuccess(response.data.data));
   } catch (error) {
-    const errorMsg = error?.response?.data?.message || "Failed to fetch posts";
+    const errorMsg = error?.response?.data?.message || "Failed to fetch user details";
     // yield put(fetchProfileError(errorMsg));
     message.error(errorMsg);
   }

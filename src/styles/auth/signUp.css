@@ -22,7 +22,7 @@
 .ant-btn-variant-solid {
     min-width: 385px;
 }
-h2{
+.signup-form h2{
     font-size: 24px;
     font-weight: 400;
     margin: 40px;
@@ -36,7 +36,11 @@ p{
 }
 .ant-checkbox-wrapper span{
     color: #5e6278;
+    margin-bottom: 3px;
 
+}
+.ant-checkbox-label p{
+  margin-bottom: 8px;
 }
 
 span{

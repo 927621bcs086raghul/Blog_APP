@@ -24,6 +24,7 @@ import {
   toggleUnpublishFailure,
   toggleUnpublishSuccess,
   deletePostRequest,
+  deletePostFailure,
   createPostFailure,
   createPostSuccess,
   createPostRequest,
@@ -104,6 +105,7 @@ function* handleDeletePost(action) {
     yield put(fetchPostsRequest(meta));
     message.success("Post deleted successfully!");
   } catch (error) {
+    yield put(deletePostFailure());
     const errorMsg = error?.response?.data?.message || "Failed to delete post";
     message.error(errorMsg);
   }
@@ -129,9 +131,9 @@ function* handleTogglePublish(action) {
       yield call(togglePostUnpublish, token, postId);
       yield put(toggleUnpublishSuccess(action.payload));
       yield put(fetchPostsRequest());
-      message.success("Post status published successfully!");
+      message.success("Post status unpublished successfully!");
     } catch (error) {
-      const errorMsg = error?.response?.data?.message || "Failed to publish";
+      const errorMsg = error?.response?.data?.message || "Failed to unpublish";
       yield put(toggleUnpublishFailure());
       message.error(errorMsg);
     }
@@ -179,7 +181,7 @@ function* handlePostById(action) {
     const response = yield call(getPostById, token, postId);
     yield put(fetchPostByIdSuccess(response.data.data));
   } catch (error) {
-    yield put(fetchPostByIdFailure(action.payload));
+    yield put(fetchPostByIdFailure(error));
     const errorMsg = error?.response?.data?.message || "Failed to publish";
     message.error(errorMsg);
   }

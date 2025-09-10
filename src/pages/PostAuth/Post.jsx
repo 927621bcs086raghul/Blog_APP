@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../components/dashboard/Header";
-import { Button, Flex, Input, Modal, Table, Typography,Popconfirm } from "antd";
+import { Button, Flex, Input, Modal, Table, Typography, Popconfirm, Pagination, Select } from "antd";
 import "../../styles/postAuth/post.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -15,10 +15,22 @@ import { SearchOutlined } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
 const { Paragraph } = Typography;
 
+function useDebounce(value, delay) {
+  const [debounced, setDebounced] = useState(value);
+  useEffect(() => {
+    const handler = setTimeout(() => setDebounced(value), delay);
+    return () => clearTimeout(handler);
+  }, [value, delay]);
+  return debounced;
+}
+
 const Post = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { posts, loading, meta ,createPosts} = useSelector((state) => state.posts);
+  const posts = useSelector((state) => state.posts.posts);
+  const loading = useSelector((state) => state.posts.loading);
+  const meta = useSelector((state) => state.posts.meta);
+  const createPosts = useSelector((state) => state.posts.createPosts);
   const { user } = useSelector((state) => state.auth);
 
   const [page, setPage] = useState(1);
@@ -27,11 +39,13 @@ const Post = () => {
   const author_id = user?.id || 0;
   const params = { page, size, search };
 
-  const [createPost, setCreatePost] = useState(false);
+  const debouncedSearch = useDebounce(search, 500);
+
+
 
   useEffect(() => {
-    dispatch(fetchPostsRequest(params));
-  }, [dispatch, page, size, search]); // add size to dependencies
+    dispatch(fetchPostsRequest({ ...params, search: debouncedSearch, page: 1 }));
+  }, [debouncedSearch, page, size]);
 
   const handleCreate = () => {
     dispatch(createPostModal());
@@ -44,7 +58,7 @@ const Post = () => {
       render: (text, record) => (
         <Paragraph
           style={{ cursor: "pointer" }}
-          onClick={() => navigate(`/post/${record.id}`)}
+          onClick={() => navigate(`/posts/${record.id}`)}
         >
           {text}
         </Paragraph>
@@ -82,33 +96,34 @@ const Post = () => {
                 );
               }}
             >
-              {post.is_published ? "UnPublish" : "Publish"}
+              {post.is_published ? "Unpublish" : "Publish"}
             </Button>
             <Popconfirm
-      title="Are you sure you want to delete this post?"
-      okText="Yes"
-      cancelText="No"
-      onConfirm={() => dispatch(deletePostRequest({ postId: post.id }))} // function to actually delete
-    >
-            <Button
-              type="primary"
-              danger
-              style={{ marginLeft: 8 }}
+              title="Are you sure you want to delete this post?"
+              okText="Yes"
+              cancelText="No"
+              onConfirm={() => dispatch(deletePostRequest({ postId: post.id }))} // function to actually delete
             >
-              Delete
-            </Button></Popconfirm>
+              <Button
+                type="primary"
+                danger
+                style={{ marginLeft: 8 }}
+              >
+                Delete
+              </Button>
+            </Popconfirm>
           </>
         );
       },
     },
   ];
-  
+
   return (
     <div>
       <Header />
       <div className="post-header">
         <Flex justify="space-between">
-          <h2>posts</h2>
+          <h2>Posts</h2>
           <Flex gap={"10px"}>
             <Input
               placeholder="Search "
@@ -135,33 +150,32 @@ const Post = () => {
           <Spin size="large" tip="Loading" />
         </div>
       ) : ( */}
-        <Table
-          rowKey="id"
-          className="table-container"
-          loading={{ spinning: loading }}
-          columns={columns(dispatch, params)}
-          dataSource={Array.isArray(posts) ? posts : []}
-          pagination={{
+      <Table
+        rowKey="id"
+        className="table-container"
+        loading={{ spinning: loading }}
+        columns={columns(dispatch, params)}
+        dataSource={Array.isArray(posts) ? posts : []}
+        pagination={{
             current: page,
             pageSize: size,
             total: meta?.total || 0,
-            showSizeChanger: true, 
+            showSizeChanger: true,
+            position:["bottomCenter"],
             pageSizeOptions: ["5","10", "20", "50", "100"],
             onChange: (newPage, newSize) => {
               setPage(newPage);
               setSize(newSize); 
             },
-          }}
-          scroll={{ y: 54 * 7 + 54 }}
-          locale={{
-            emptyText: "No posts found",
-          }}
-        />
+      }}
+        scroll={{ y: 54 * 7 + 54 }}
+        locale={{
+          emptyText: "No posts found",
+        }}
+      />
       {/* )} */}
       <Modal open={createPosts} footer={null} closable={false} centered>
         <CreatePost
-          isModalOpen={createPost}
-          handleCancel={() => setCreatePost(false)}
         />
       </Modal>
     </div>
