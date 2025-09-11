@@ -7,13 +7,16 @@ import postsReducer from './PostAuth/slice'
 
 const sagaMiddleware = createSagaMiddleware();
 
-export const store = configureStore({
-  reducer: {
-    auth: authReducer,
-    posts:postsReducer,
-  },
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),
-});
+  export const store = configureStore({
+    reducer: {
+      auth: authReducer,
+      posts:postsReducer,
+    },
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware({ thunk: false, serializableCheck: {
+        ignoredActions: ["auth/loginUser"],
+        ignoredActionPaths: ["payload.navigate", "meta.arg.navigate"],
+      }, },).concat(sagaMiddleware),
+  });
 
 sagaMiddleware.run(authSaga);
 sagaMiddleware.run(postsSaga);

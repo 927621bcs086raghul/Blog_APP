@@ -94,6 +94,7 @@ const Post = () => {
                     isPublished: post.is_published,
                   })
                 );
+                  {setSearch("")}
               }}
             >
               {post.is_published ? "Unpublish" : "Publish"}
@@ -102,7 +103,9 @@ const Post = () => {
               title="Are you sure you want to delete this post?"
               okText="Yes"
               cancelText="No"
-              onConfirm={() => dispatch(deletePostRequest({ postId: post.id }))} // function to actually delete
+              onConfirm={() => 
+                
+                dispatch(deletePostRequest({ postId: post.id }))} // function to actually delete
             >
               <Button
                 type="primary"

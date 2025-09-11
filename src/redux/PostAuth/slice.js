@@ -60,7 +60,6 @@ const postsSlice = createSlice({
 
     fetchPostsFailure: (state, action) => {
       state.loading = false;
-      state.error = action.payload;
     },
     togglePublishRequest: (state, action) => {
       state.loading = true;
@@ -83,7 +82,6 @@ const postsSlice = createSlice({
     },
     toggleUnpublishFailure: (state, action) => {
       state.loading = false;
-      state.error = state.payload;
     },
     deletePostRequest: (state) => {
   state.loading = true;
@@ -126,7 +124,6 @@ deletePostFailure: (state) => {
     },
     fetchPostByIdFailure: (state, action) => {
       state.loading = false;
-      state.error = action.payload;
     },
     UpdatePostRequest: (state) => {
       state.loading = true;
@@ -139,7 +136,6 @@ deletePostFailure: (state) => {
     UpdatePostFailure: (state, action) => {
       state.loading = false;
       state.createPosts=false;
-      state.error = action.payload;
     },
     togglePublishByIdRequest: (state, action) => {
       state.loading = true;
@@ -159,7 +155,6 @@ deletePostFailure: (state) => {
     },
     toggleUnpublishByIdFailure: (state, action) => {
       state.loading = false;
-      state.error = state.payload;
     },
     fetchPostByIdRequestForcontent: (state, action) => {
       state.loading = true;
