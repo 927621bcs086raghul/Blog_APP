@@ -22,8 +22,11 @@ const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const { error, loading, userProfile, user, logoutloading } = useSelector((state) => state.auth);
-
+  const error = useSelector((state) => state.auth.error);
+  const loading = useSelector((state) => state.auth.loading);
+  const userProfile = useSelector((state) => state.auth.userProfile);
+  const user = useSelector((state) => state.auth.user);
+  const logoutloading = useSelector((state) => state.auth.logoutloading);
   const profileimage = user?.img_url || user?.data?.img_url || userProfile?.img_url;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = Form.useForm();
@@ -32,6 +35,7 @@ const Header = () => {
   const [headerMenu, setHeaderMenu] = useState(
     location.pathname.includes("posts") ? "posts" : "dashboard",
   );
+
 
   useEffect(() => {
     if (location.pathname.includes("posts")) {
@@ -54,8 +58,14 @@ const Header = () => {
     }
   }, [error, loading, dispatch]);
 
+  useEffect(() => {
+    if (!localStorage.getItem("token")) {
+      navigate("/signin");
+    }
+  }, [user, navigate]);  
+
   const handleLogout = () => {
-    dispatch(logoutRequest({ navigate }));
+    dispatch(logoutRequest());
   };
 
   const handleProfileUpdate = () => {
@@ -128,7 +138,7 @@ const Header = () => {
         )}
       <Layout>
         <AntHeader className="ant-header">
-          <Flex align="center" gap={"40px"}>
+          <Flex align="center" gap={"24px"}>
             <img src={Logo} alt="logo" />
             <Menu
               mode="horizontal"
@@ -166,7 +176,6 @@ const Header = () => {
               >
                 <Input className="input-field" />
               </Form.Item>
-
               <Form.Item
                 label="Last Name"
                 name="last_name"

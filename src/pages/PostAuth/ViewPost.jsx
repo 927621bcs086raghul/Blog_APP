@@ -31,9 +31,7 @@ const ViewPost = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { Paragraph } = Typography;
-  const { posts, loading, createPosts, error } = useSelector(
-    (state) => state.posts
-  );
+  const { posts, loading, createPosts, error } = useSelector((state) => state.posts);
   const { user } = useSelector((state) => state.auth);
   const [fileName, setFileName] = useState(posts?.img_url);
   const [form] = Form.useForm();
@@ -41,10 +39,12 @@ const ViewPost = () => {
   useEffect(() => {
     dispatch(getProfileDetails());
     dispatch(fetchPostByIdRequest({ postId: id }));
+    console.log(error);
+
   }, [dispatch, id]);
 
   useEffect(() => {
-    if (error && error.status === 404) {
+    if (error && error.status == 404) {
       navigate("/posts");
     }
   }, [error, navigate]);
@@ -66,8 +66,7 @@ const ViewPost = () => {
 
     dispatch(UpdatePostRequest({ postId: posts.id, data: formData }));
   };
-  const authorId =
-    typeof posts.author === "string" ? posts.author : posts.author?.id;
+  const authorId = typeof posts.author === "string" ? posts.author : posts.author?.id;
 
   return (
     <div className="view-post">
@@ -112,7 +111,7 @@ const ViewPost = () => {
                         togglePublishByIdRequest({
                           postId: posts?.id,
                           isPublished: posts?.is_published,
-                        })
+                        }),
                       );
                     }}
                   >
@@ -229,9 +228,7 @@ const ViewPost = () => {
               label="Content"
               name="content"
               className="profile-form-item"
-              rules={[
-                { required: true, message: "Please enter post content!" },
-              ]}
+              rules={[{ required: true, message: "Please enter post content!" }]}
             >
               <Input.TextArea rows={4} className="input-field" />
             </Form.Item>

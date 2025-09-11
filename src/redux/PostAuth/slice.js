@@ -7,12 +7,12 @@ const postsSlice = createSlice({
     loading: false,
     singlePost: [],
     comment: [],
-    postsForTable:[],
-    defaultpost:false,
-    commentStatus:false,
+    postsForTable: [],
+    defaultpost: false,
+    commentStatus: false,
     defaultPostId: 0,
-    createPosts:false,
-    commentLoading:false,
+    createPosts: false,
+    commentLoading: false,
     error: null,
     meta: {},
     total: 0,
@@ -21,7 +21,6 @@ const postsSlice = createSlice({
     fetchPostsRequest: (state, action) => {
       state.loading = true;
       state.error = null;
-      
     },
     fetchPostsRequestForDashboard: (state, action) => {
       state.loading = true;
@@ -33,29 +32,25 @@ const postsSlice = createSlice({
 
       if (page === 1) {
         // state.posts = posts; // first page → reset
-        state.posts = [...posts]; 
+        state.posts = [...posts];
       } else {
         state.posts = [...state.posts, ...posts]; // append
       }
       state.defaultPostId = posts[0].id;
       state.meta = meta;
       state.total = meta.total;
-      state.defaultpost=false;
-
+      state.defaultpost = false;
     },
     fetchPostsSuccess: (state, action) => {
       state.loading = false;
       state.posts = action.payload.posts;
       state.meta = action.payload.meta;
-   
-    
     },
     fetchPostsSuccessForTable: (state, action) => {
       state.loading = false;
       state.posts = action.payload.posts;
       state.meta = action.payload.meta;
       state.postsForTable = action.payload.posts;
-
     },
 
     fetchPostsFailure: (state, action) => {
@@ -84,58 +79,59 @@ const postsSlice = createSlice({
       state.loading = false;
     },
     deletePostRequest: (state) => {
-  state.loading = true;
-},
-deletePostSuccess: (state) => {
-  state.loading = false;
-},
-deletePostFailure: (state) => {
-  state.loading = false;
-},
-    createPostRequest: (state, action) => {
-      state.createPosts =true;
       state.loading = true;
     },
-    createPostModal:(state,action)=>{
-      state.createPosts=true;
+    deletePostSuccess: (state) => {
+      state.loading = false;
     },
-    createPostModalCancel:(state,action)=>{
-      state.createPosts=false;
+    deletePostFailure: (state) => {
+      state.loading = false;
+    },
+    createPostRequest: (state, action) => {
+      state.createPosts = true;
+      state.loading = true;
+    },
+    createPostModal: (state, action) => {
+      state.createPosts = true;
+    },
+    createPostModalCancel: (state, action) => {
+      state.createPosts = false;
     },
     createPostSuccess: (state, action) => {
       state.loading = false;
-      state.createPosts =false;
+      state.createPosts = false;
     },
     createPostFailure: (state, action) => {
       state.loading = false;
-      state.createPosts=false;
+      state.createPosts = false;
       state.error = action.payload;
     },
     fetchPostByIdRequest: (state, action) => {
       state.loading = true;
-      state.defaultpost=true;
+      state.defaultpost = true;
       state.error = null;
     },
     fetchPostByIdSuccess: (state, action) => {
       state.loading = false;
-      state.defaultpost=false;
+      state.defaultpost = false;
       state.posts = action.payload;
       state.singlePost = action.payload;
     },
     fetchPostByIdFailure: (state, action) => {
       state.loading = false;
+      state.error = action.payload;
     },
     UpdatePostRequest: (state) => {
       state.loading = true;
     },
     UpdatePostSuccess: (state, action) => {
       state.loading = false;
-      state.createPosts=false;
+      state.createPosts = false;
       state.posts = action.payload;
     },
     UpdatePostFailure: (state, action) => {
       state.loading = false;
-      state.createPosts=false;
+      state.createPosts = false;
     },
     togglePublishByIdRequest: (state, action) => {
       state.loading = true;
@@ -158,53 +154,53 @@ deletePostFailure: (state) => {
     },
     fetchPostByIdRequestForcontent: (state, action) => {
       state.loading = true;
-      state.defaultpost=true;
+      state.defaultpost = true;
     },
     fetchPostByIdSuccessForcontent: (state, action) => {
       state.loading = false;
-      state.defaultpost=false;
+      state.defaultpost = false;
       state.singlePost = action.payload;
     },
     fetchPostByIdFailureForcontent: (state, action) => {
       state.loading = false;
     },
     addCommentRequest: (state, action) => {
-      state.commentLoading=true;
-      state.commentStatus=true;
+      state.commentLoading = true;
+      state.commentStatus = true;
     },
     addCommentSuccess: (state, action) => {
-      state.commentLoading=false;
-      state.commentStatus=false;
+      state.commentLoading = false;
+      state.commentStatus = false;
       state.comment = action.payload.data;
     },
     addCommentFialure: (state, action) => {
-      state.commentLoading=false;
+      state.commentLoading = false;
       state.error = action.error;
     },
     editCommentRequest: (state, action) => {
-      state.commentLoading=true;
-      state.commentStatus=true;
+      state.commentLoading = true;
+      state.commentStatus = true;
     },
     editCommentSuccess: (state, action) => {
-      state.commentLoading =false;
-      state.commentStatus =false;
+      state.commentLoading = false;
+      state.commentStatus = false;
       state.comment = action.payload;
     },
     editCommentFialure: (state, action) => {
-      state.commentLoading=false;
+      state.commentLoading = false;
       state.error = action.error;
     },
     deleteCommentRequest: (state, action) => {
-      state.commentLoading=true;
-      state.commentStatus=true;
+      state.commentLoading = true;
+      state.commentStatus = true;
     },
     deleteCommentSuccess: (state, action) => {
-      state.commentLoading =false;
-      state.commentStatus =false;
+      state.commentLoading = false;
+      state.commentStatus = false;
       state.comment = action.payload;
     },
     deleteCommentFialure: (state, action) => {
-      state.commentLoading=false;
+      state.commentLoading = false;
       state.error = action.error;
     },
   },

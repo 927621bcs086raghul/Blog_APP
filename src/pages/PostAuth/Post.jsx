@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Header from "../../components/dashboard/Header";
-import { Button, Flex, Input, Modal, Table, Typography, Popconfirm, Pagination, Select } from "antd";
+import { Button, Flex, Input, Modal, Table, Typography, Popconfirm } from "antd";
 import "../../styles/postAuth/post.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -34,7 +34,7 @@ const Post = () => {
   const { user } = useSelector((state) => state.auth);
 
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(10); // default page size
+  const [size, setSize] = useState(10); 
   const [search, setSearch] = useState("");
   const author_id = user?.id || 0;
   const params = { page, size, search };
@@ -94,7 +94,7 @@ const Post = () => {
                     isPublished: post.is_published,
                   })
                 );
-                  {setSearch("")}
+                   setSearch("")
               }}
             >
               {post.is_published ? "Unpublish" : "Publish"}
@@ -176,7 +176,7 @@ const Post = () => {
           emptyText: "No posts found",
         }}
       />
-      {/* )} */}
+      
       <Modal open={createPosts} footer={null} closable={false} centered>
         <CreatePost
         />

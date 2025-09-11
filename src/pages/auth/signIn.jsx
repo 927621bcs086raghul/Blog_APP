@@ -10,7 +10,7 @@ const SignIn = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [form] = Form.useForm();
-  const { error, loading } = useSelector(state => state.auth);
+  const { error, loading ,user} = useSelector(state => state.auth);
 
   useEffect(() => {
     if (error) {
@@ -20,8 +20,15 @@ const SignIn = () => {
   }, [error,dispatch]);
 
   const onFinish = (values) => {
-    dispatch(loginRequest({ ...values, navigate }));
+    dispatch(loginRequest({ ...values, }));
   };
+
+  useEffect(() => {
+    console.log(localStorage.getItem("token"))
+    if (localStorage.getItem("token")) {
+      navigate("/dashboard");
+    }
+  }, [user,navigate]);
 
   return (
     <div className='sign-up'>
@@ -62,7 +69,6 @@ const SignIn = () => {
               {"Sign in"}
             </Button>
           </Form.Item>
-
           <p>
             Don't have an account?  
             <span 

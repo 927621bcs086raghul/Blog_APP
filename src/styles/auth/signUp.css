@@ -1,51 +1,48 @@
-
-.sign-up{
- display: flex;
- flex-direction: row;
-
+.sign-up {
+  display: flex;
+  flex-direction: row;
 }
-.image {    
+.image {
   height: 100vh;
   display: flex;
   width: 50vw;
 }
-.image-class{
-    min-width: 50%;
+.image-class {
+  min-width: 50%;
 }
-.signup-form{
-    min-width: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.signup-form {
+  min-width: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .ant-btn-variant-solid {
-    min-width: 385px;
+  min-width: 385px;
 }
-.signup-form h2{
-    font-size: 24px;
-    font-weight: 400;
-    margin: 40px;
+.signup-form h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 40px;
 }
-p{
-    color: #a1a5b7;
-    text-align: center;
+p {
+  color: #a1a5b7;
+  text-align: center;
 }
-.ant-btn span{
-    color: aliceblue;
+.ant-btn span {
+  color: aliceblue;
 }
-.ant-checkbox-wrapper span{
-    color: #5e6278;
-    margin-bottom: 3px;
-
+.ant-checkbox-wrapper span {
+  color: #5e6278;
+  margin-bottom: 3px;
 }
-.ant-checkbox-label p{
+.ant-checkbox-label p {
   margin-bottom: 8px;
 }
 
-span{
-    color: #3e97ff;
-    cursor: pointer;
+span {
+  color: #3e97ff;
+  cursor: pointer;
 }
 @media (min-width: 320px) and (max-width: 800px) {
   .sign-up {
@@ -53,18 +50,17 @@ span{
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    
   }
-  .ant-form{
+  .ant-form {
     width: 320px;
   }
-  .image{
+  .image {
     display: none;
   }
-  .image-class{
+  .image-class {
     display: none;
   }
   .ant-btn-variant-solid {
     min-width: 320px;
-}
+  }
 }

@@ -1,13 +1,12 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate} from 'react-router-dom';
-import { Provider } from 'react-redux';
-import { store } from './redux/store';
-import SignIn from './pages/auth/signIn';
-import SignUp from './pages/auth/signUp';
-import Dashboard from './pages/dashboard';
-import Post from './pages/PostAuth/Post';
-import ViewPost from './pages/PostAuth/ViewPost';
-import './styles/postAuth/profileUpdate.css'
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "./redux/store";
+import SignIn from "./pages/auth/signIn";
+import SignUp from "./pages/auth/signUp";
+import Dashboard from "./pages/dashboard";
+import Post from "./pages/PostAuth/Post";
+import ViewPost from "./pages/PostAuth/ViewPost";
+import "./styles/postAuth/profileUpdate.css";
 const PublicRoute = ({ component }) => {
   const token = localStorage.getItem("token");
   return !token ? component : <Navigate to="/dashboard" />;
@@ -19,22 +18,21 @@ const PrivateRoute = ({ component }) => {
 };
 
 function AppRoutes() {
-
   return (
     <>
-      <Routes >
+      <Routes>
         <Route path="/signin" element={<PublicRoute component={<SignIn />} />} />
         <Route path="/signup" element={<PublicRoute component={<SignUp />} />} />
         <Route path="/dashboard" element={<PrivateRoute component={<Dashboard />} />} />
         <Route path="*" element={<Navigate to="/signin" />} />
-        <Route path="/posts" element={<PrivateRoute component={<Post/>}/>}/>
-        <Route path="/posts/:id" element={<PrivateRoute component={<ViewPost />} />}/>
+        <Route path="/posts" element={<PrivateRoute component={<Post />} />} />
+        <Route path="/posts/:id" element={<PrivateRoute component={<ViewPost />} />} />
       </Routes>
     </>
   );
 }
 
- function App() {
+function App() {
   return (
     <Provider store={store}>
       <Router>

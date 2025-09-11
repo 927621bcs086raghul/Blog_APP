@@ -65,7 +65,6 @@ table .ant-btn-variant-solid {
   color: inherit;
 }
 
-
 .ant-table-pagination-center {
   display: flex;
   justify-content: center;
@@ -78,24 +77,19 @@ table .ant-btn-variant-solid {
 }
 
 @media (min-width: 310px) and (max-width: 600px) {
-  table {
-    margin: 10px auto;
-    width: 100% !important;
-  }
   .post-header {
     margin: 40px 40px 10px 40px;
   }
   .table-container {
-    margin: 35px 30px 0px;
+    margin: 40px 40px 0px;
   }
 }
 @media (min-width: 600px) and (max-width: 1000px) {
   .post-header {
     margin: 50px 50px 0px;
   }
-  table {
+  .table-container {
     margin: 50px 50px 0px;
-    width: calc(100% - 100px) !important;
   }
   .ant-pagination {
     margin: 10px 50px 0px 0px !important;

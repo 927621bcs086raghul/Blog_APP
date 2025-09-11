@@ -5,7 +5,7 @@ const initialState = {
   loading: false,
   error: null,
   userProfile: null,
-  logoutloading:false
+  logoutloading: false,
 };
 
 const authSlice = createSlice({
@@ -32,17 +32,15 @@ const authSlice = createSlice({
     },
     logoutRequest: (state) => {
       state.loading = false;
-      state.logoutloading=true;
+      state.logoutloading = true;
     },
     logoutSuccess: (state) => {
       state.user = null;
+      state.logoutloading = false;
 
-      state.logoutloading=false;
-      state.error = null;
     },
     logoutFailure: (state, action) => {
-      state.logoutloading=false;
-      state.error = action.payload || "Logout failed";
+      state.logoutloading = false;
     },
     registerRequest: (state) => {
       state.loading = true;
@@ -52,7 +50,6 @@ const authSlice = createSlice({
       state.loading = false;
       state.user = action.payload;
       state.userProfile = action.payload.user;
-      state.token = action.payload.token;
     },
     registerFailure: (state, action) => {
       state.loading = false;

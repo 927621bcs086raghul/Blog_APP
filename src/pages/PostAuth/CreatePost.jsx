@@ -1,28 +1,31 @@
-import React,{useState,useEffect} from "react";
-import {  Form, Input, Button } from "antd";
+import React, { useState, useEffect } from "react";
+import { Form, Input, Button } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
-import { createPostRequest,fetchPostsRequest ,createPostModalCancel} from "../../redux/PostAuth/slice";
+import {
+  createPostRequest,
+  fetchPostsRequest,
+  createPostModalCancel,
+} from "../../redux/PostAuth/slice";
 import { Upload } from "antd";
 
 const CreatePost = ({ isModalOpen, handleCancel }) => {
   const [form] = Form.useForm();
 
   const dispatch = useDispatch();
-  const { loading } = useSelector((state) => state.posts); 
+  const { loading } = useSelector((state) => state.posts);
   const [selectedFile, setSelectedFile] = useState(null);
-  const[fileName,setFileName]= useState("");
-    
-  
+  const [fileName, setFileName] = useState("");
+
   const onFinish = (values) => {
     const formData = new FormData();
-    formData.append("file", selectedFile); 
+    formData.append("file", selectedFile);
     formData.append("title", values.title);
     formData.append("content", values.content);
     dispatch(createPostRequest(formData));
     dispatch(fetchPostsRequest({ page: 1, size: 25, search: "" }));
   };
-    useEffect(() => {
+  useEffect(() => {
     if (!loading) {
       form.resetFields();
       setSelectedFile(null);
@@ -34,7 +37,7 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
     <div>
       <div className="profile-head">
         <p>Create Post</p>
-        <CloseOutlined onClick={() => dispatch(createPostModalCancel())}  />
+        <CloseOutlined onClick={() => dispatch(createPostModalCancel())} />
       </div>
 
       <Form
@@ -44,16 +47,15 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
         layout="vertical"
         onFinish={onFinish}
       >
-        
         <Form.Item
           label="Blog title"
           name="title"
           className="profile-form-item"
           rules={[{ required: true, message: "Please enter a title!" }]}
         >
-          <Input className="input-field"  />
+          <Input className="input-field" />
         </Form.Item>
-        
+
         <Form.Item
           className="file-view-post"
           label="Cover image"
@@ -67,7 +69,7 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
             addonAfter={
               <Upload
                 showUploadList={false}
-                beforeUpload={file => {
+                beforeUpload={(file) => {
                   setSelectedFile(file);
                   setFileName(file.name);
                   form.setFieldsValue({ file: file });
@@ -87,9 +89,9 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
               selectedFile
                 ? [
                     {
-                      uid: '-1',
+                      uid: "-1",
                       name: fileName,
-                      status: 'done',
+                      status: "done",
                       url: URL.createObjectURL(selectedFile),
                     },
                   ]
@@ -100,38 +102,33 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
               showRemoveIcon: true,
               showDownloadIcon: false,
             }}
-            onPreview={file => {
-              window.open(file.url || '', '_blank');
+            onPreview={(file) => {
+              window.open(file.url || "", "_blank");
             }}
             onRemove={() => {
               setSelectedFile(null);
-              setFileName('');
+              setFileName("");
               form.setFieldsValue({ file: undefined });
             }}
             accept="image/*"
-            style={{ display: selectedFile ? 'block' : 'none' }}
+            style={{ display: selectedFile ? "block" : "none" }}
             beforeUpload={() => false} // Prevent auto upload
           />
         </Form.Item>
-        
+
         <Form.Item
           label="Content"
           name="content"
           className="profile-form-item"
           rules={[{ required: true, message: "Please enter post content!" }]}
         >
-          <Input.TextArea
-            rows={4}
-            className="input-field"
-           
-          />
+          <Input.TextArea rows={4} className="input-field" />
         </Form.Item>
 
-        
         <div className="form-buttons">
           <Button
             type="default"
-            onClick={() => dispatch(createPostModalCancel())} 
+            onClick={() => dispatch(createPostModalCancel())}
             className="cancel-button"
           >
             Cancel
@@ -141,7 +138,6 @@ const CreatePost = ({ isModalOpen, handleCancel }) => {
           </Button>
         </div>
       </Form>
-            
     </div>
   );
 };

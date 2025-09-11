@@ -1,26 +1,23 @@
-.view-post{
-    width: 100vw;
-    height: 100vh;
-        display: flex;
-    justify-content: center; /* horizontal center */
-    align-items: center; 
-
+.view-post {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* horizontal center */
+  align-items: center;
 }
 .view-post-detail {
-    min-width: calc(50vw);
-    min-height: calc(100vh - 200px);
-    padding: 20px;
-    border: 1px solid rgb(241 241 242);
-    border-radius: 10px;
+  min-width: calc(50vw);
+  min-height: calc(100vh - 200px);
+  padding: 20px;
+  border: 1px solid rgb(241 241 242);
+  border-radius: 10px;
 }
 
-.back-nav span{
-    color: rgb(140 140 140);
-
+.back-nav span {
+  color: rgb(140 140 140);
 }
-.post-details{
-    margin-top:20px;
-
+.post-details {
+  margin-top: 20px;
 }
 .ant-input-group-addon {
   /* Removes default padding from the addon container */
@@ -38,38 +35,37 @@
   cursor: pointer;
   transition: background-color 0.3s;
 }
-.file-view-post{
- width: 375px;
-
+.file-view-post {
+  width: 375px;
 }
 .upload-label:hover {
   background-color: #40a9ff; /* A lighter blue for hover */
 }
-.ant-input-group-addon{
-    background: #ececed !important;
+.ant-input-group-addon {
+  background: #ececed !important;
 }
-.ant-input-group >.ant-input:first-child{
-        height: 48px;
-    background: #ececed;
-    border-right: none;
+.ant-input-group > .ant-input:first-child {
+  height: 48px;
+  background: #ececed;
+  border-right: none;
 }
-.post-details .ant-image-img{
-    width: calc((50vw));
-    height:300px ;
-    border-radius: 30px;
+.post-details .ant-image-img {
+  width: calc((50vw));
+  height: 300px;
+  border-radius: 30px;
 }
-.post-details h2{
-    margin: 0;
-    margin-top: 20px;
+.post-details h2 {
+  margin: 0;
+  margin-top: 20px;
 }
-.post-details .ant-typography{
-    color: rgb(94 98 120);
+.post-details .ant-typography {
+  color: rgb(94 98 120);
 }
-@media(min-width:310px) and (max-width:500px){
- .view-post .view-post-detail .ant-flex .ant-flex{
-gap:0px !important
-}
-.post-details .ant-avatar{
+@media (min-width: 310px) and (max-width: 500px) {
+  .view-post .view-post-detail .ant-flex .ant-flex {
+    gap: 0px !important;
+  }
+  .post-details .ant-avatar {
     width: auto;
-}
+  }
 }

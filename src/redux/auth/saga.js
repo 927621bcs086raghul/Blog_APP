@@ -1,11 +1,5 @@
 import { call, put, takeLatest } from "redux-saga/effects";
-import {
-  loginUser,
-  logoutUser,
-  registerUser,
-  profileUpdate,
-  currentProfile,
-} from "./utils";
+import { loginUser, logoutUser, registerUser, profileUpdate, currentProfile } from "./utils";
 import {
   loginRequest,
   loginSuccess,
@@ -34,11 +28,10 @@ function* handleRegister(action) {
       registerSuccess({
         token: response.data.data.token,
         user: response.data.data.details,
-      })
+      }),
     );
 
     message.success("User registered successfully!");
-    action.payload.navigate("/dashboard");
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Registration failed";
     yield put(registerFailure(errorMsg));
@@ -51,16 +44,16 @@ function* handleLogin(action) {
     const response = yield call(loginUser, action.payload);
 
     localStorage.setItem("token", response.data.data.token);
+    console.log(localStorage.getItem("token"))
     // localStorage.setItem("user", JSON.stringify(response.data.data.details));
 
     yield put(
       loginSuccess({
         token: response.data.data.token,
         user: response.data.data.details,
-      })
+      }),
     );
     message.success("user logined sucessfully");
-    action.payload.navigate("/dashboard");
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Login failed";
     yield put(loginFailure(errorMsg));
@@ -72,15 +65,12 @@ function* handleLogout(action) {
     const token = localStorage.getItem("token");
     yield call(logoutUser, token);
     localStorage.removeItem("token");
-    localStorage.removeItem("user");
     yield put(logoutSuccess());
-    action.payload.navigate("/signin");
 
-  } catch (error) {
+  } catch(error)  {
+    const errorMsg = error?.response?.data?.message || "Login failed";
+    yield put(loginFailure(errorMsg));
   } finally {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    localStorage.removeItem("userProfile");
     message.success("user logout sucessfully");
   }
 }
@@ -104,13 +94,11 @@ function* handleProfile(action) {
     yield put(profileUpdateSuccess(response.data));
     message.success("Profile updated successfully");
   } catch (error) {
-    const errorMsg =
-      error?.response?.data?.message || "Failed to update profile";
+    const errorMsg = error?.response?.data?.message || "Failed to update profile";
     yield put(profileUpdateFailure(errorMsg));
     message.error(errorMsg);
   }
 }
-
 export default function* authSaga() {
   yield takeLatest(registerRequest.type, handleRegister);
   yield takeLatest(loginRequest.type, handleLogin);

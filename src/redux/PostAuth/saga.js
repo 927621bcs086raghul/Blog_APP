@@ -11,7 +11,7 @@ import {
   deleteComment,
   editComment,
 } from "./utils";
-import {getProfileDetails} from '../auth/slice'
+import { getProfileDetails } from "../auth/slice";
 import {
   fetchPostsRequest,
   fetchPostsSuccessForTable,
@@ -58,7 +58,7 @@ function* handlecreatePost(action) {
     const token = localStorage.getItem("token");
     const response = yield call(createPost, token, action.payload);
     yield put(createPostSuccess(response.data));
-    yield put(fetchPostsRequest({page:1,size:7}));
+    yield put(fetchPostsRequest({ page: 1, size: 7 }));
     message.success("Post created successfully!");
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to create posts";
@@ -73,11 +73,11 @@ function* handleFetchPosts(action) {
       fetchPostsSuccessForTable({
         posts: response.data.data,
         meta: response.data.meta,
-      })
+      }),
     );
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to fetch posts";
-    yield put(fetchPostsFailure(errorMsg));
+    yield put(fetchPostsFailure());
     message.error(errorMsg);
   }
 }
@@ -89,11 +89,11 @@ function* handleFetchPostsForDashBoard(action) {
       fetchPostsSuccessForDashBoard({
         posts: response.data.data,
         meta: response.data.meta,
-      })
+      }),
     );
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to fetch posts";
-    yield put(fetchPostsFailure(errorMsg));
+    yield put(fetchPostsFailure());
     message.error(errorMsg);
   }
 }
@@ -144,18 +144,14 @@ function* handleToggleByIdPublish(action) {
   const token = localStorage.getItem("token");
   if (!isPublished) {
     try {
-      const response = yield call(
-        togglePostPublish,
-        token,
-        postId,
-      );
+      const response = yield call(togglePostPublish, token, postId);
       yield put(togglePublishByIdSuccess(action.payload));
       yield put(fetchPostByIdSuccess(response.data.data));
 
       message.success("Post status published successfully!");
     } catch (error) {
       const errorMsg = error?.response?.data?.message || "Failed to publish";
-      yield put(togglePublishByIdFailure(action.payload));
+      yield put(togglePublishByIdFailure());
       message.error(errorMsg);
     }
   } else {
@@ -194,8 +190,8 @@ function* handleFetchPostForContent(action) {
     const response = yield call(getPostById, token, postId);
     yield put(fetchPostByIdSuccessForcontent(response.data));
   } catch (error) {
-    yield put(fetchPostByIdFailure(action.payload));
-    yield put()
+    yield put(fetchPostByIdFailure());
+    yield put();
     const errorMsg = error?.response?.data?.message || "Failed to publish";
     message.error(errorMsg);
   }
@@ -217,7 +213,7 @@ function* handlePostUpdate(action) {
     // yield put(createPostModalCancel());
     message.success("Post updated successfully!");
   } catch (error) {
-    yield put(UpdatePostFailure(action.payload));
+    yield put(UpdatePostFailure());
     const errorMsg = error?.response?.data?.message || "Failed to update post";
     message.error(errorMsg);
   }
@@ -225,43 +221,55 @@ function* handlePostUpdate(action) {
 
 function* handleAddComment(action) {
   const token = localStorage.getItem("token");
- 
+
   try {
-    const response = yield call(addComment,action.payload.postId,{content:action.payload.content},token);
+    const response = yield call(
+      addComment,
+      action.payload.postId,
+      { content: action.payload.content },
+      token,
+    );
     yield put(addCommentSuccess(response));
-  } catch(error) {
+  } catch (error) {
     yield put(addCommentFialure(error));
     const errorMsg = error?.response?.data?.message || "Failed to add comment";
     message.error(errorMsg);
   }
 }
 
-function* handleDeleteComment(action){
+function* handleDeleteComment(action) {
   const token = localStorage.getItem("token");
 
-  try{
-    const response = yield call(deleteComment,action.payload.postId,action.payload.commentId,token);
+  try {
+    const response = yield call(
+      deleteComment,
+      action.payload.postId,
+      action.payload.commentId,
+      token,
+    );
     yield put(deleteCommentSuccess(response));
     message.success("commment deleted successfully");
-  }
-  catch(error){
-     yield put(deleteCommentFialure(error));
+  } catch (error) {
+    yield put(deleteCommentFialure());
     const errorMsg = error?.response?.data?.message || "Failed to delete comment";
     message.error(errorMsg);
-  } 
-
-
+  }
 }
-function* handleEditComment(action){
+function* handleEditComment(action) {
   const token = localStorage.getItem("token");
 
-  try{
-    const response = yield call(editComment,action.payload.postId,action.payload.commentId,action.payload.value,token);
+  try {
+    const response = yield call(
+      editComment,
+      action.payload.postId,
+      action.payload.commentId,
+      action.payload.value,
+      token,
+    );
     yield put(editCommentSuccess(response));
     message.success("comment edited successfully");
-  }
-  catch(error){
-     yield put(editCommentFialure(error));
+  } catch (error) {
+    yield put(editCommentFialure());
     const errorMsg = error?.response?.data?.message || "Failed to edit comment";
     message.error(errorMsg);
   }
@@ -276,9 +284,9 @@ export default function* postsSaga() {
   yield takeLatest(fetchPostByIdRequest.type, handlePostById);
   yield takeLatest(UpdatePostRequest.type, handlePostUpdate);
   yield takeLatest(togglePublishByIdRequest.type, handleToggleByIdPublish);
-  yield takeLatest(fetchPostByIdRequestForcontent.type,handleFetchPostForContent);
-  yield takeLatest(fetchPostsRequestForDashboard.type,handleFetchPostsForDashBoard);
-  yield takeLatest(addCommentRequest.type,handleAddComment);
-  yield takeLatest(deleteCommentRequest.type,handleDeleteComment);
-  yield takeLatest(editCommentRequest.type,handleEditComment);
+  yield takeLatest(fetchPostByIdRequestForcontent.type, handleFetchPostForContent);
+  yield takeLatest(fetchPostsRequestForDashboard.type, handleFetchPostsForDashBoard);
+  yield takeLatest(addCommentRequest.type, handleAddComment);
+  yield takeLatest(deleteCommentRequest.type, handleDeleteComment);
+  yield takeLatest(editCommentRequest.type, handleEditComment);
 }
