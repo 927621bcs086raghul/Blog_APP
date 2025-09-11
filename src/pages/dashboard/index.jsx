@@ -262,7 +262,7 @@ setForommentPostId(commentId);
                           className="avatar-of-blogs"
                           src={post?.img_url ? post?.img_url : ""}
                         />
-                        <Flex vertical justify="center">
+                        <Flex vertical justify="center" gap={"10px"}>
                           <h3>{post.title}</h3>
                           <p>
                             {post.author.first_name},{" "}
