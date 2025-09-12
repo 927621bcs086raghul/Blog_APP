@@ -9,7 +9,7 @@ import {
 } from "../../redux/PostAuth/slice";
 import { Upload } from "antd";
 
-const CreatePost = ({ isModalOpen, handleCancel }) => {
+const CreatePost = () => {
   const [form] = Form.useForm();
 
   const dispatch = useDispatch();

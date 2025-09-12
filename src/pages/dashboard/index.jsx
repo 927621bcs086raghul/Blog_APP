@@ -6,7 +6,7 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { SearchOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
 import { useDispatch, useSelector } from "react-redux";
-import { useState, useEffect } from "react";
+import React,{ useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
 
 import {

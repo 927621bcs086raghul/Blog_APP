@@ -1,4 +1,4 @@
-import  { useEffect, useState } from "react";
+import  React,{ useEffect, useState } from "react";
 import Logo from "../../assets/Logo.svg";
 import { Avatar, Button, Flex, Modal, Form, Input, Upload, Dropdown, Spin } from "antd";
 import "../../styles/dashboard/Header.css";
@@ -43,8 +43,11 @@ const Header = () => {
     }
   }, [location.pathname]);
   useEffect(() => {
-    dispatch(getProfileDetails());
-  }, []);
+    if(!user){
+      dispatch(getProfileDetails());
+    }
+  }, [user,dispatch]);
+
   useEffect(() => {
     if (!loading) {
       setIsModalOpen(false);

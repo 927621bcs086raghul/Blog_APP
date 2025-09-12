@@ -37,11 +37,16 @@ const ViewPost = () => {
   const [form] = Form.useForm();
   const [selectedFile, setSelectedFile] = useState(null);
   useEffect(() => {
-    dispatch(getProfileDetails());
     dispatch(fetchPostByIdRequest({ postId: id }));
 
   }, [dispatch, id]);
-
+  
+  useEffect(() => {
+    if(!user){
+      dispatch(getProfileDetails());
+    }
+  }, [user,dispatch]);
+  
 
 
   const handleDelete = () => {

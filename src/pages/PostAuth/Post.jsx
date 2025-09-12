@@ -37,20 +37,19 @@ const Post = () => {
   const [size, setSize] = useState(10); 
   const [search, setSearch] = useState("");
   const author_id = user?.id || 0;
-  const params = { page, size, search };
 
   const debouncedSearch = useDebounce(search, 500);
 
 
 
   useEffect(() => {
-    dispatch(fetchPostsRequest({ ...params, search: debouncedSearch, page: 1 }));
-  }, [debouncedSearch, page, size]);
+    dispatch(fetchPostsRequest({ page, size, search: debouncedSearch }));
+  }, [debouncedSearch, page, size, dispatch]);
 
   const handleCreate = () => {
     dispatch(createPostModal());
   };
-  const columns = (dispatch, params) => [
+  const columns = (dispatch) => [
     {
       title: "Post Name",
       dataIndex: "title",
@@ -157,7 +156,7 @@ const Post = () => {
         rowKey="id"
         className="table-container"
         loading={{ spinning: loading }}
-        columns={columns(dispatch, params)}
+        columns={columns(dispatch)}
         dataSource={Array.isArray(posts) ? posts : []}
         pagination={{
             current: page,
