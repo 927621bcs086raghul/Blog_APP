@@ -23,11 +23,18 @@
 .signup-form h2 {
   font-size: 24px;
   font-weight: 400;
-  margin: 40px;
+  margin: 0;
+  padding: 40px;
 }
 p {
   color: #a1a5b7;
   text-align: center;
+}
+#signin .ant-form-item{
+  margin-bottom:20px ;
+}
+#signup .ant-flex .ant-form-item{
+  margin-bottom: 20px;
 }
 .ant-btn span {
   color: aliceblue;

@@ -23,7 +23,6 @@ const SignUp = () => {
     dispatch(registerRequest({ ...payload }));
   };
   useEffect(() => {
-    console.log(localStorage.getItem("token"))
     if (localStorage.getItem("token")) {
     navigate("/dashboard"); 
     }

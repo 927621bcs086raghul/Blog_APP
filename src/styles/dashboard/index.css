@@ -45,6 +45,9 @@
 h3 {
   margin: 0px;
 }
+.content-post-dashboard p{
+  text-align: justify;
+}
 .avatar-of-blogs {
   width: 120px;
   height: 80px;

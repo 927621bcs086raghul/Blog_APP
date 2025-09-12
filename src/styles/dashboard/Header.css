@@ -82,7 +82,7 @@
   color: #858585;
   padding-left: 10px;
 }
-.navigat {
+.navigate-menu {
   background-color: rgba(19, 19, 19, 1);
 }
 
@@ -98,6 +98,18 @@
 .ant-menu-horizontal > .ant-menu-item:hover::after,
 .ant-menu-light.ant-menu-horizontal > .ant-menu-item-selected::after {
   display: none;
+}
+.logout-loading{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.7);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 @media (min-width: 600px) and (max-width: 1000px){
  .ant-header {

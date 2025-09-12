@@ -266,7 +266,7 @@ const Dashboard = () => {
                         })}
                       </p>
                     </Flex>
-                  </Flex>
+                  </Flex >
 
                   <img src={singlePost?.data?.img_url} alt="post img" className="post-image" />
                   <h3>{singlePost?.data?.title}</h3>

@@ -50,16 +50,20 @@
   border-right: none;
 }
 .post-details .ant-image-img {
-  width: calc((50vw));
+  max-width: 859px;
   height: 300px;
   border-radius: 30px;
 }
 .post-details h2 {
   margin: 0;
   margin-top: 20px;
+  font-size: 20px;
 }
 .post-details .ant-typography {
   color: rgb(94 98 120);
+  max-width: 859px;
+  height: 158px;
+  font-size: 16px;
 }
 @media (min-width: 310px) and (max-width: 500px) {
   .view-post .view-post-detail .ant-flex .ant-flex {

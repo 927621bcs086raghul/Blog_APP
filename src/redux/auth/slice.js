@@ -27,9 +27,6 @@ const authSlice = createSlice({
     clearError: (state) => {
       state.error = null;
     },
-    clearLoading: (state) => {
-      state.loading = false;
-    },
     logoutRequest: (state) => {
       state.loading = false;
       state.logoutloading = true;
@@ -64,8 +61,6 @@ const authSlice = createSlice({
       state.user = action.payload;
     },
     profileUpdateFailure: (state, action) => {
-      state.loading = false;
-      state.error = action.payload;
     },
     getProfileDetails: (state, action) => {
       state.loading = true;
@@ -82,7 +77,6 @@ const authSlice = createSlice({
 
 export const {
   loginRequest,
-  clearLoading,
   loginSuccess,
   loginFailure,
   clearError,

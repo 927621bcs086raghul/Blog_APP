@@ -31,7 +31,7 @@ const ViewPost = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { Paragraph } = Typography;
-  const { posts, loading, createPosts, error } = useSelector((state) => state.posts);
+  const { posts, loading, createPosts} = useSelector((state) => state.posts);
   const { user } = useSelector((state) => state.auth);
   const [fileName, setFileName] = useState(posts?.img_url);
   const [form] = Form.useForm();
@@ -39,15 +39,10 @@ const ViewPost = () => {
   useEffect(() => {
     dispatch(getProfileDetails());
     dispatch(fetchPostByIdRequest({ postId: id }));
-    console.log(error);
 
   }, [dispatch, id]);
 
-  useEffect(() => {
-    if (error && error.status == 404) {
-      navigate("/posts");
-    }
-  }, [error, navigate]);
+
 
   const handleDelete = () => {
     dispatch(deletePostRequest({ postId: posts.id }));

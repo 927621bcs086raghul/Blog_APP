@@ -44,7 +44,6 @@ function* handleLogin(action) {
     const response = yield call(loginUser, action.payload);
 
     localStorage.setItem("token", response.data.data.token);
-    console.log(localStorage.getItem("token"))
     // localStorage.setItem("user", JSON.stringify(response.data.data.details));
 
     yield put(

@@ -24,7 +24,6 @@ const SignIn = () => {
   };
 
   useEffect(() => {
-    console.log(localStorage.getItem("token"))
     if (localStorage.getItem("token")) {
       navigate("/dashboard");
     }
@@ -60,7 +59,7 @@ const SignIn = () => {
           </Form.Item>
 
           <Flex justify="space-between" align="center">
-            <Checkbox><p>save password</p></Checkbox>
+            <Checkbox><p>Save password</p></Checkbox>
             <p><span>Forgot Password</span></p>
           </Flex>
 

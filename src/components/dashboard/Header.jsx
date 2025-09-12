@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import  { useEffect, useState } from "react";
 import Logo from "../../assets/Logo.svg";
-import { Avatar, Button, Flex, message, Modal, Form, Input, Upload, Dropdown, Spin } from "antd";
+import { Avatar, Button, Flex, Modal, Form, Input, Upload, Dropdown, Spin } from "antd";
 import "../../styles/dashboard/Header.css";
 import { createPortal } from "react-dom";
 import profile from "../../assets/profile.webp";
@@ -8,21 +8,19 @@ import logout from "../../assets/logout.webp";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  clearError,
   logoutRequest,
   profileUpdateRequest,
-  clearLoading,
   getProfileDetails,
 } from "../../redux/auth/slice";
 import { Layout, Menu } from "antd";
 import { CloseOutlined } from "@ant-design/icons";
+import "antd/dist/reset.css"; 
 const { Header: AntHeader } = Layout;
 
 const Header = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  const error = useSelector((state) => state.auth.error);
   const loading = useSelector((state) => state.auth.loading);
   const userProfile = useSelector((state) => state.auth.userProfile);
   const user = useSelector((state) => state.auth.user);
@@ -50,13 +48,8 @@ const Header = () => {
   useEffect(() => {
     if (!loading) {
       setIsModalOpen(false);
-      dispatch(clearLoading());
     }
-    if (error) {
-      message.error(error);
-      dispatch(clearError());
-    }
-  }, [error, loading, dispatch]);
+  }, [ loading, dispatch]);
 
   useEffect(() => {
     if (!localStorage.getItem("token")) {
@@ -74,7 +67,7 @@ const Header = () => {
   };
 
   const menuItems = [
-    { key: "dashboard", label: "Dashboard", className: "dashboard-button" },
+    { key: "dashboard", label: "Dashboard", },
     { key: "posts", label: "Posts" },
   ];
 
@@ -119,18 +112,8 @@ const Header = () => {
       {logoutloading &&
         createPortal(
           <div
-            style={{
-              position: "fixed",
-              top: 0,
-              left: 0,
-              width: "100vw",
-              height: "100vh",
-              background: "rgba(255,255,255,0.7)",
-              zIndex: 2000,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+          className="logout-loading"
+            
           >
             <Spin size="large" tip="Logging out..." />
           </div>,
@@ -144,7 +127,7 @@ const Header = () => {
               mode="horizontal"
               selectedKeys={[headerMenu]}
               items={menuItems}
-              className="navigat"
+              className="navigate-menu"
               onClick={({ key }) => {
                 setHeaderMenu(key);
                 navigate(key === "dashboard" ? "/dashboard" : "/posts");
