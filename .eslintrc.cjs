@@ -18,6 +18,7 @@ module.exports = {
     "react-hooks/exhaustive-deps": "warn",
     "react/prop-types": "off",
     "react-hooks/rules-of-hooks":"warn",
+    "no-nested-ternary": "warn"
   },
   settings: {
     react: {

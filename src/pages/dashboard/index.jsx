@@ -8,7 +8,7 @@ import { SearchOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons"
 import { useDispatch, useSelector } from "react-redux";
 import React,{ useState, useEffect } from "react";
 import InfiniteScroll from "react-infinite-scroll-component";
-
+import { jwtDecode } from 'jwt-decode';
 import {
   fetchPostsRequestForDashboard,
   fetchPostByIdRequestForcontent,
@@ -27,6 +27,17 @@ function useDebounce(value, delay) {
   }, [value, delay]);
   return debounced;
 }
+const isTokenExpired = (token) => {
+  if (!token) return true;
+  try {
+    const decodedToken = jwtDecode(token);
+    const currentTime = Date.now() / 1000;
+    return decodedToken.exp < currentTime;
+  } catch (error) {
+    return true;
+  }
+};
+
 const Dashboard = () => {
   const dispatch = useDispatch();
   const { posts, loading, total, singlePost, comment, defaultpost, commentStatus, commentLoading } =
@@ -156,6 +167,14 @@ const Dashboard = () => {
     setForEditPostId(postId);
     setForommentPostId(commentId);
   };
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (isTokenExpired(token)) {
+      localStorage.removeItem('accessToken');
+      window.location.href = '/login';
+    }
+  }, []);
 
   return (
     <div className="dashboard-container">
