@@ -81,7 +81,7 @@ const Post = () => {
       render: (_, post) => {
         if (!post || !post.author) return null;
         if (post.author.id !== author_id) return null;
-
+        
         return (
           <>
             <Button
@@ -98,6 +98,7 @@ const Post = () => {
             >
               {post.is_published ? "Unpublish" : "Publish"}
             </Button>
+            {!post?.is_published &&
             <Popconfirm
               title="Are you sure you want to delete this post?"
               okText="Yes"
@@ -113,7 +114,7 @@ const Post = () => {
               >
                 Delete
               </Button>
-            </Popconfirm>
+            </Popconfirm>}
           </>
         );
       },

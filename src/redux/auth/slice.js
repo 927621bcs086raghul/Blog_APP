@@ -6,9 +6,10 @@ const initialState = {
   error: null,
   userProfile: null,
   logoutloading: false,
+  logout:false,
 };
 
-const authSlice = createSlice({
+const authSlice = createSlice({ 
   name: "auth",
   initialState,
   reducers: {
@@ -33,6 +34,7 @@ const authSlice = createSlice({
     },
     logoutSuccess: (state) => {
       state.user = null;
+      state.logout=true;
       state.logoutloading = false;
 
     },

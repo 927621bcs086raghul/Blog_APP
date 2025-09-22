@@ -1,51 +1,31 @@
 import { API } from "../../config/axiosConfig";
 
 export const getPosts = (params) => {
-  const token = localStorage.getItem("token");
   return API.get("/posts", {
-    params,
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    params,withCredentials:true,
   });
 };
 
-export const togglePostPublish = (token, postId) => {
+export const togglePostPublish = ( postId) => {
   return API.patch(
     `/posts/${postId}/publish`,
     {},
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
+    
   );
 };
-export const togglePostUnpublish = (token, postId) => {
+export const togglePostUnpublish = ( postId) => {
   return API.patch(
-    `/posts/${postId}/unpublish`,
-    {},
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    },
+    `/posts/${postId}/unpublish`,{},
   );
 };
 
 export const deletePost = (postId) => {
-  const token = localStorage.getItem("token");
-  return API.delete(`/posts/${postId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  return API.delete(`/posts/${postId}`,);
 };
 
-export const createPost = (token, formData) => {
+export const createPost = ( token,formData) => {
   return API.post("/posts/create", formData, {
     headers: {
-      Authorization: `Bearer ${token}`,
       "Content-Type": "multipart/form-data",
     },
   });
@@ -54,33 +34,24 @@ export const createPost = (token, formData) => {
 export const getPostById = (token, postId) => {
   return API.get(`/posts/${postId}`, {
     postId,
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+    
   });
 };
 export const updatePostById = (postId, token, formData) => {
   return API.put(`/posts/${postId}`, formData, {
     headers: {
-      Authorization: `Bearer ${token}`,
       "Content-Type": "multipart/form-data",
     },
   });
 };
 
 export const addComment = (postId, data, token) => {
-  return API.post(`posts/${postId}/comments`, data, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+  return API.post(`posts/${postId}/comments`, data);
 };
 
 export const deleteComment = (postId, commentId, token) => {
   return API.delete(`posts/${postId}/comments/${commentId}`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
+
   });
 };
 
@@ -93,7 +64,6 @@ export const editComment = (postId, commentId, value, token) => {
     {
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
       },
     },
   );

@@ -23,6 +23,7 @@ const Header = () => {
   const location = useLocation();
   const loading = useSelector((state) => state.auth.loading);
   const userProfile = useSelector((state) => state.auth.userProfile);
+  const logoutstatus = useSelector((state)=>state.auth.logout)
   const user = useSelector((state) => state.auth.user);
   const logoutloading = useSelector((state) => state.auth.logoutloading);
   const profileimage = user?.img_url || user?.data?.img_url || userProfile?.img_url;
@@ -43,10 +44,10 @@ const Header = () => {
     }
   }, [location.pathname]);
   useEffect(() => {
-    if(!user){
+    if(!user && !logoutstatus){
       dispatch(getProfileDetails());
     }
-  }, [user,dispatch]);
+  }, [user,dispatch,logoutstatus]);
 
   useEffect(() => {
     if (!loading) {

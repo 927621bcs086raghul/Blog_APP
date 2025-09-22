@@ -62,6 +62,7 @@ function* handlecreatePost(action) {
     message.success("Post created successfully!");
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to create posts";
+    
     yield put(createPostFailure(errorMsg));
   }
 }
@@ -113,11 +114,10 @@ function* handleDeletePost(action) {
 
 function* handleTogglePublish(action) {
   const { postId, isPublished } = action.payload;
-  const token = localStorage.getItem("token");
   // const user = JSON.parse(localStorage.getItem("user"));
   if (!isPublished) {
     try {
-      yield call(togglePostPublish, token, postId, isPublished);
+      yield call(togglePostPublish,  postId,);
       yield put(togglePublishSuccess(action.payload));
       yield put(fetchPostsRequest());
       message.success("Post status published successfully!");
@@ -128,7 +128,7 @@ function* handleTogglePublish(action) {
     }
   } else {
     try {
-      yield call(togglePostUnpublish, token, postId);
+      yield call(togglePostUnpublish, postId);
       yield put(toggleUnpublishSuccess(action.payload));
       yield put(fetchPostsRequest());
       message.success("Post status unpublished successfully!");
@@ -141,10 +141,9 @@ function* handleTogglePublish(action) {
 }
 function* handleToggleByIdPublish(action) {
   const { postId, isPublished } = action.payload;
-  const token = localStorage.getItem("token");
   if (!isPublished) {
     try {
-      const response = yield call(togglePostPublish, token, postId);
+      const response = yield call(togglePostPublish, postId);
       yield put(togglePublishByIdSuccess(action.payload));
       yield put(fetchPostByIdSuccess(response.data.data));
 
@@ -156,7 +155,7 @@ function* handleToggleByIdPublish(action) {
     }
   } else {
     try {
-      const response = yield call(togglePostUnpublish, token, postId);
+      const response = yield call(togglePostUnpublish, postId);
       yield put(toggleUnpublishByIdSuccess(action.payload));
       yield put(fetchPostByIdSuccess(response.data.data));
 

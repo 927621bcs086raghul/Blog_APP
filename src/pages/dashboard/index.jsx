@@ -40,7 +40,7 @@ const isTokenExpired = (token) => {
 
 const Dashboard = () => {
   const dispatch = useDispatch();
-  const { posts, loading, total, singlePost, comment, defaultpost, commentStatus, commentLoading } =
+  const { posts, loading, total, singlePost ,commentEdit,comment, defaultpost, commentStatus, commentLoading } =
     useSelector((state) => state.posts);
   const user = useSelector(({ auth }) => auth.user);
   const [comments, setComments] = useState([]);
@@ -54,6 +54,7 @@ const Dashboard = () => {
   const [commentInput, setCommentInput] = useState("");
   const [fetchedFirstPost, setFetchedFirstPost] = useState(false);
   const [activePostId, setActivePostId] = useState(null);
+  const [editCommentValue,SetEditCommentValue]=useState("")
   const debouncedSearch = useDebounce(search, 500); // <-- use debounce
   useEffect(() => {
     setComments(
@@ -127,19 +128,9 @@ const Dashboard = () => {
       setCommentInput("");
     } else {
       const value = e.target.value.trim();
-
+      SetEditCommentValue(value)
       dispatch(editCommentRequest({ postId: forEditPostId, commentId: forEditommentId, value }));
-      if (!commentStatus) {
-        const updatedComments = comments.map((item) =>
-          item.id === forEditommentId ? { ...item, content: value } : item,
-        );
-
-        if (!commentStatus) {
-          setComments(updatedComments);
-        }
-      }
-      setIsEdit(false);
-      setCommentInput("");
+      
     }
   };
 
@@ -150,7 +141,21 @@ const Dashboard = () => {
       setComments((prevComments = []) => [...prevComments, ...newComments]);
       SetAddcomment(false);
     }
-  }, [comment]);
+    if(commentEdit){
+if (!commentStatus) {
+        const updatedComments = comments.map((item) =>
+          item.id === forEditommentId ? { ...item, content: editCommentValue } : item,
+        );
+
+        if (!commentStatus) {
+          setComments(updatedComments);
+        }
+      }
+      setIsEdit(false);
+      setCommentInput("");
+      SetEditCommentValue("");
+    }
+  }, [comment,commentStatus,addcomment,commentEdit]);
 
   const handleDeleteComment = (postId, commentId) => {
     dispatch(deleteCommentRequest({ postId, commentId }));
@@ -171,7 +176,7 @@ const Dashboard = () => {
   useEffect(() => {
     const token = localStorage.getItem('token');
     if (isTokenExpired(token)) {
-      localStorage.removeItem('accessToken');
+      localStorage.removeItem('token');
       window.location.href = '/login';
     }
   }, []);

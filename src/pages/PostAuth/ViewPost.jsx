@@ -37,9 +37,13 @@ const ViewPost = () => {
   const [form] = Form.useForm();
   const [selectedFile, setSelectedFile] = useState(null);
   useEffect(() => {
+    if (!/^\d+$/.test(id)) {
+      navigate("/posts"); // redirect if invalid
+      return;
+    }
     dispatch(fetchPostByIdRequest({ postId: id }));
 
-  }, [dispatch, id]);
+  }, [dispatch, id,navigate]);
   
   useEffect(() => {
     if(!user){
@@ -91,7 +95,7 @@ const ViewPost = () => {
             <Flex gap="20px" justify="center" align="center">
               {posts && user && authorId === user?.id && (
                 <>
-                  <Popconfirm
+                  {!posts?.is_published &&<Popconfirm
                     title="Are you sure you want to delete this post?"
                     okText="Yes"
                     cancelText="No"
@@ -100,7 +104,7 @@ const ViewPost = () => {
                     <Button type="primary" danger>
                       Delete
                     </Button>
-                  </Popconfirm>
+                  </Popconfirm>}
                   <Button type="primary" onClick={handleEdit}>
                     Edit
                   </Button>

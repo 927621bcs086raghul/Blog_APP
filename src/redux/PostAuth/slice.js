@@ -10,6 +10,7 @@ const postsSlice = createSlice({
     postsForTable: [],
     defaultpost: false,
     commentStatus: false,
+    commentEdit:false,
     defaultPostId: 0,
     createPosts: false,
     commentLoading: false,
@@ -31,6 +32,7 @@ const postsSlice = createSlice({
       const { posts, meta, page } = action.payload;
 
       if (page === 1) {
+
         // state.posts = posts; // first page → reset
         state.posts = [...posts];
       } else {
@@ -100,10 +102,9 @@ const postsSlice = createSlice({
     createPostSuccess: (state, action) => {
       state.loading = false;
       state.createPosts = false;
+      state.error=null
     },
     createPostFailure: (state, action) => {
-      state.loading = false;
-      state.createPosts = false;
       state.error = action.payload;
     },
     fetchPostByIdRequest: (state, action) => {
@@ -180,10 +181,12 @@ const postsSlice = createSlice({
     editCommentRequest: (state, action) => {
       state.commentLoading = true;
       state.commentStatus = true;
+      state.commentEdit=false;
     },
     editCommentSuccess: (state, action) => {
       state.commentLoading = false;
       state.commentStatus = false;
+      state.commentEdit=true;
       state.comment = action.payload;
     },
     editCommentFialure: (state, action) => {

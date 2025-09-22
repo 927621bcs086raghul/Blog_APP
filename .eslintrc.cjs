@@ -13,7 +13,7 @@ module.exports = {
   plugins: ["react", "jsx-a11y", "prettier"], 
   rules: {
     "react/react-in-jsx-scope": "warn",
-    'no-console': 'error',
+    'no-console': 'warn',
     "no-unused-vars": "warn",
     "react-hooks/exhaustive-deps": "warn",
     "react/prop-types": "off",

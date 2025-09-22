@@ -1,27 +1,42 @@
 import axios from "axios";
+
 export const API = axios.create({
   baseURL: "https://interns-mini-project.onrender.com/api/v1",
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
   },
 });
 
-API.interceptors.response.use(
-  (response) => {
-    // If response is successful, just return it
-    return response;
+// Request interceptor
+API.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem("token");
+    if (token) {
+      config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    return config;
   },
+  (error) => Promise.reject(error)
+);
+
+// Response interceptor
+API.interceptors.response.use(
+  (response) => response,
   (error) => {
-    if (error.response && error.response.status === 401) {
+    const { status } = error.response || {};
+
+    if (status === 401 && window.location.pathname !== "/signin") {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
       window.location.href = "/signin";
     }
-    if (error.response && error.response.status === 404) {
-      setTimeout(() => {
-        window.history.back();
-      }, 1000);
+
+    if (status === 404) {
+      setTimeout(() => window.history.back(), 1000);
     }
+
     return Promise.reject(error);
-  },
+  }
 );
