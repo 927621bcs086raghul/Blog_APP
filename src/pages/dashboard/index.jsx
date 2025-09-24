@@ -15,7 +15,6 @@ import {
   addCommentRequest,
   deleteCommentRequest,
   editCommentRequest,
-  resetPosts,
 } from "../../redux/PostAuth/slice";
 const { Header: AntHeader, Sider, Content } = Layout;
 dayjs.extend(relativeTime);
@@ -63,7 +62,6 @@ const Dashboard = () => {
   }, [singlePost]);
   useEffect(() => {
     setPage(1);
-    dispatch(resetPosts());
     dispatch(
       fetchPostsRequestForDashboard({
         page: 1,

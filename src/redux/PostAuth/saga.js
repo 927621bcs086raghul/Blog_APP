@@ -90,7 +90,7 @@ function* handleFetchPostsForDashBoard(action) {
       fetchPostsSuccessForDashBoard({
         posts: response.data.data,
         meta: response.data.meta,
-      }),
+      }),    
     );
   } catch (error) {
     const errorMsg = error?.response?.data?.message || "Failed to fetch posts";

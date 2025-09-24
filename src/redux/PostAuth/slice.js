@@ -29,7 +29,8 @@ const postsSlice = createSlice({
     },
     fetchPostsSuccessForDashBoard: (state, action) => {
       state.loading = false;
-      const { posts, meta, page } = action.payload;
+      const { posts, meta } = action.payload;
+      const { page } = meta;
 
       if (page === 1) {
 
@@ -61,10 +62,7 @@ const postsSlice = createSlice({
     togglePublishRequest: (state, action) => {
       state.loading = true;
     },
-    resetPosts: (state) => {
-      state.posts = [];
-      state.total = 0;
-    },
+    
     togglePublishSuccess: (state, action) => {
       state.loading = false;
     },

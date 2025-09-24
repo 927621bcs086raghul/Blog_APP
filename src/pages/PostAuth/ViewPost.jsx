@@ -105,9 +105,9 @@ const ViewPost = () => {
                       Delete
                     </Button>
                   </Popconfirm>}
-                  <Button type="primary" onClick={handleEdit}>
+                  {!posts?.is_published  &&<Button type="primary" onClick={handleEdit}>
                     Edit
-                  </Button>
+                  </Button>}
                   <Button
                     type="primary"
                     onClick={() => {
