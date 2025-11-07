@@ -1,21 +1,21 @@
 /* eslint-disable react-hooks/exhaustive-deps */
-import Header from "../../components/dashboard/Header";
-import "../../styles/dashboard/index.css";
-import { Layout, Input, Flex, List, Avatar, Spin, Skeleton, Affix } from "antd";
+import { DeleteOutlined, EditOutlined, SearchOutlined } from "@ant-design/icons";
+import { Affix, Avatar, Flex, Input, Layout, List, Skeleton, Spin } from "antd";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
-import { SearchOutlined, DeleteOutlined, EditOutlined } from "@ant-design/icons";
-import { useDispatch, useSelector } from "react-redux";
-import React,{ useState, useEffect } from "react";
-import InfiniteScroll from "react-infinite-scroll-component";
 import { jwtDecode } from 'jwt-decode';
+import { useEffect, useState } from "react";
+import InfiniteScroll from "react-infinite-scroll-component";
+import { useDispatch, useSelector } from "react-redux";
+import Header from "../../components/dashboard/Header";
 import {
-  fetchPostsRequestForDashboard,
-  fetchPostByIdRequestForcontent,
   addCommentRequest,
   deleteCommentRequest,
   editCommentRequest,
+  fetchPostByIdRequestForcontent,
+  fetchPostsRequestForDashboard,
 } from "../../redux/PostAuth/slice";
+import "../../styles/dashboard/index.css";
 const { Header: AntHeader, Sider, Content } = Layout;
 dayjs.extend(relativeTime);
 function useDebounce(value, delay) {
@@ -94,7 +94,11 @@ const Dashboard = () => {
           firstpublishedId++;
         }
       }
-      dispatch(fetchPostByIdRequestForcontent(posts[firstpublishedId].id));
+      console.log(posts)
+      console.log("firstpublishedId", firstpublishedId);
+      console.log(posts[0])
+      console.log("posts[firstpublishedId].id", posts[firstpublishedId]._id);
+      dispatch(fetchPostByIdRequestForcontent(posts[firstpublishedId]._id));
       setFetchedFirstPost(true);
     }
   }, [dispatch, posts, fetchedFirstPost]);
@@ -273,7 +277,7 @@ if (!commentStatus) {
               ) : (
                 <Flex vertical gap={"20px"} align="start">
                   <Flex align="center" gap={"10px"}>
-                    <Avatar className="avatar-of-blogs" src={singlePost?.data?.author?.img_url} />
+                    <Avatar className="avatar-of-blogs" src={`http://localhost:5000${singlePost?.data?.author?.img_url}`} />
                     <Flex vertical>
                       <h4>
                         {`${singlePost.data?.author?.first_name ?? ""} ${

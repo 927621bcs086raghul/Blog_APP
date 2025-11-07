@@ -34,7 +34,7 @@ const Post = () => {
   const { user } = useSelector((state) => state.auth);
 
   const [page, setPage] = useState(1);
-  const [size, setSize] = useState(10); 
+  const [size, setSize] = useState(10);
   const [search, setSearch] = useState("");
   const author_id = user?.id || 0;
 

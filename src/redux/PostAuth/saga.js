@@ -1,57 +1,57 @@
+import { message } from "antd";
 import { call, put, takeLatest } from "redux-saga/effects";
-import {
-  getPosts,
-  togglePostPublish,
-  deletePost,
-  createPost,
-  togglePostUnpublish,
-  getPostById,
-  updatePostById,
-  addComment,
-  deleteComment,
-  editComment,
-} from "./utils";
 import { getProfileDetails } from "../auth/slice";
 import {
-  fetchPostsRequest,
-  fetchPostsSuccessForTable,
-  fetchPostsFailure,
-  fetchPostsRequestForDashboard,
-  fetchPostsSuccessForDashBoard,
-  togglePublishRequest,
-  togglePublishFailure,
-  togglePublishSuccess,
-  toggleUnpublishFailure,
-  toggleUnpublishSuccess,
-  deletePostRequest,
-  deletePostFailure,
-  createPostFailure,
-  createPostSuccess,
-  createPostRequest,
-  fetchPostByIdFailure,
-  fetchPostByIdRequest,
-  fetchPostByIdSuccess,
-  UpdatePostFailure,
-  UpdatePostRequest,
-  UpdatePostSuccess,
-  togglePublishByIdFailure,
-  togglePublishByIdRequest,
-  togglePublishByIdSuccess,
-  toggleUnpublishByIdFailure,
-  toggleUnpublishByIdSuccess,
-  fetchPostByIdSuccessForcontent,
-  fetchPostByIdRequestForcontent,
   addCommentFialure,
   addCommentRequest,
   addCommentSuccess,
+  createPostFailure,
+  createPostRequest,
+  createPostSuccess,
   deleteCommentFialure,
   deleteCommentRequest,
   deleteCommentSuccess,
+  deletePostFailure,
+  deletePostRequest,
   editCommentFialure,
   editCommentRequest,
   editCommentSuccess,
+  fetchPostByIdFailure,
+  fetchPostByIdRequest,
+  fetchPostByIdRequestForcontent,
+  fetchPostByIdSuccess,
+  fetchPostByIdSuccessForcontent,
+  fetchPostsFailure,
+  fetchPostsRequest,
+  fetchPostsRequestForDashboard,
+  fetchPostsSuccessForDashBoard,
+  fetchPostsSuccessForTable,
+  togglePublishByIdFailure,
+  togglePublishByIdRequest,
+  togglePublishByIdSuccess,
+  togglePublishFailure,
+  togglePublishRequest,
+  togglePublishSuccess,
+  toggleUnpublishByIdFailure,
+  toggleUnpublishByIdSuccess,
+  toggleUnpublishFailure,
+  toggleUnpublishSuccess,
+  UpdatePostFailure,
+  UpdatePostRequest,
+  UpdatePostSuccess,
 } from "./slice";
-import { message } from "antd";
+import {
+  addComment,
+  createPost,
+  deleteComment,
+  deletePost,
+  editComment,
+  getPostById,
+  getPosts,
+  togglePostPublish,
+  togglePostUnpublish,
+  updatePostById,
+} from "./utils";
 
 function* handlecreatePost(action) {
   try {
@@ -171,6 +171,7 @@ function* handleToggleByIdPublish(action) {
 function* handlePostById(action) {
   const token = localStorage.getItem("token");
   const { postId } = action.payload;
+  console.log("postId in saga:", postId);
 
   try {
     const response = yield call(getPostById, token, postId);
@@ -184,7 +185,8 @@ function* handlePostById(action) {
 function* handleFetchPostForContent(action) {
   const token = localStorage.getItem("token");
   const postId = action.payload;
-
+  console.log("postId in saga for content:", postId);
+  console.log("action.payload:", action.payload);
   try {
     const response = yield call(getPostById, token, postId);
     yield put(fetchPostByIdSuccessForcontent(response.data));

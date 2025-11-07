@@ -32,6 +32,7 @@ export const createPost = ( token,formData) => {
 };
 
 export const getPostById = (token, postId) => {
+  console.log("Getting post by ID:", postId);
   return API.get(`/posts/${postId}`, {
     postId,
     
